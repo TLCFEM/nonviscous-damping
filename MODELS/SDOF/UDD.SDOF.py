@@ -1,4 +1,6 @@
+import dataclasses
 import os
+from itertools import cycle
 from pathlib import Path
 
 import h5py
@@ -7,8 +9,6 @@ import numpy as np
 from matplotlib import pyplot as plt
 from numpy import exp
 from scipy.stats import linregress
-import dataclasses
-from itertools import cycle
 
 
 def get_line_style():
@@ -136,7 +136,7 @@ def analytical(*para):
 
 def numerical(disp, pick):
     name = "R1-U"
-    with h5py.File(f"{name}-{str(pick)}.h5", "r") as f:
+    with h5py.File(f"{name}-{pick!s}.h5", "r") as f:
         data = f[f"/{name}/{name}2"]
 
         return Response(
@@ -175,7 +175,7 @@ def generate(damping, steps, refresh=False):
 
     fig.add_subplot(2, 1, 2)
 
-    error_x = [float(key) for key in results.keys()]
+    error_x = [float(key) for key in results]
     error_y = [np.max(np.abs(value.error)) for value in results.values()]
 
     result = linregress(np.log(error_x), np.log(error_y))

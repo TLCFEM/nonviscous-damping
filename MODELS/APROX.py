@@ -1,10 +1,9 @@
 import os
 from pathlib import Path
 
-from matplotlib import pyplot as plt
 import matplotlib
 import numpy as np
-
+from matplotlib import pyplot as plt
 
 matplotlib.rcParams.update({"font.size": 6})
 
@@ -165,7 +164,12 @@ def process(input_str: str, fn: str, *, t_end: float = 0.1, with_kernel: bool = 
             va="center",
             ha="center",
             fontsize=8,
-            bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="0.7", alpha=0.9),
+            bbox={
+                "boxstyle": "round,pad=0.2",
+                "fc": "white",
+                "ec": "0.7",
+                "alpha": 0.9,
+            },
         )
 
     fig.savefig(fn)

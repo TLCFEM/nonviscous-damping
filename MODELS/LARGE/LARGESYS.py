@@ -1,11 +1,11 @@
-from dataclasses import dataclass
 import os
-from pathlib import Path
 import re
 import subprocess
+from dataclasses import dataclass
+from pathlib import Path
 
-from matplotlib import pyplot as plt
 import matplotlib
+from matplotlib import pyplot as plt
 
 matplotlib.rcParams.update({"font.size": 6})
 
@@ -99,7 +99,7 @@ def run(line: str):
         )
     )
     result = subprocess.run(
-        ["sp", "-nc", "-f", "model.sp"], capture_output=True, text=True
+        ["sp", "-nc", "-f", "model.sp"], capture_output=True, text=True, check=False
     )
     target.unlink()
     stdout = result.stdout
