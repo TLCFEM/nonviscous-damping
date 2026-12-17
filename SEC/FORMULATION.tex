@@ -12,8 +12,7 @@ where $s_j$ and $m_j$ are scalar parameters and $\by_j$ is the driving field. In
 \begin{gather}
     \by_j\in\left\{\mb{K}\bu,\ \mb{K}\bv,\ \mb{M}\ba,\ \mb{M}\dot{\ba}\right\}.
 \end{gather}
-Consequently, $s_j$ and $m_j$ both have dimensions of inverse time, $[s_j]=[m_j]=T^{-1}$, and the balance in \eqsref{eq:linear_de} is dimensionally consistent for every formulation.
-The same symbol $m_j$ is used for the coefficient associated with the selected driving field; when different formulations are compared, superscripts $\mathrm{u}$, $\mathrm{v}$ and $\mathrm{a}$ distinguish the displacement-, velocity- and acceleration-driven parameter sets, respectively, and primed symbols $(m'_j,s'_j)$ denote the reciprocal-expansion parameters introduced in \eqsref{eq:rate_eqv}.
+The same symbol $m_j$ is used for the coefficient associated with the selected driving field; when different formulations are compared, superscripts $\left(\cdot\right)^u$, $\left(\cdot\right)^v$ and $\left(\cdot\right)^a$ distinguish the displacement-, velocity- and acceleration-driven parameter sets, respectively, and primed symbols $(m'_j,s'_j)$ denote the reciprocal-expansion parameters introduced in \eqsref{eq:rate_eqv}.
 For stability, the poles satisfy $\Re\left(s_j\right)>0$.
 The initial condition is $\bbf_j\left(0\right)=\mb{0}$.
 Throughout the frequency-domain derivations below, conventional viscous damping is absent and harmonic response is written as $\exp\left(i\omega{}t\right)$.
@@ -159,8 +158,7 @@ The corresponding dynamic stiffness is
     \mb{K}^*=\dfrac{1}{1-\sum\dfrac{m_j}{s_j}+\sum\dfrac{m_j}{s_j+i\omega}}\mb{K}
     =\dfrac{1}{1-\sum\dfrac{m_j}{s_j}\dfrac{i\omega}{s_j+i\omega}}\mb{K},
 \end{gather}
-which satisfies $\lim_{\omega\rightarrow0}\mb{K}^*=\mb{K}$.
-
+which satisfies $\displaystyle\lim_{\omega\rightarrow0}\mb{K}^*=\mb{K}$.
 \subsection{Velocity-Driven Stiffness-Weighted Form}\label{sec:v_dep_k}
 We now consider $\by_j=\mb{K}\bv$, for which the system becomes
 \begin{gather}\label{eq:vel_formulation}
@@ -193,7 +191,7 @@ This formulation is equivalent to the corrected displacement-driven form \eqsref
     \qquad\text{equivalently}\qquad
     m^u_j=-s^u_jm^v_j,\qquad s^u_j=s^v_j,
 \end{gather}
-where the superscripts $\mathrm{u}$ and $\mathrm{v}$ denote the parameters in \eqsref{eq:u_right} and \eqsref{eq:vel_formulation}, respectively.
+where the superscripts $\left(\cdot\right)^u$ and $\left(\cdot\right)^v$ denote the parameters in \eqsref{eq:u_right} and \eqsref{eq:vel_formulation}, respectively.
 Indeed, substituting $m^u_j=-s^u_jm^v_j$ and $s^u_j=s^v_j$ into the frequency-domain coefficient of \eqsref{eq:u_right} gives $1+\sum m^v_ji\omega/(s^v_j+i\omega)$, which is the coefficient in \eqsref{eq:vel_cha}.
 Comparing \eqsref{eq:u_right} and \eqsref{eq:vel_formulation} also yields the alternative form
 \begin{gather}\label{eq:vel_formulation_alter}

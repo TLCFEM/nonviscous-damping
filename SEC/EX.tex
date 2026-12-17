@@ -12,7 +12,7 @@ The following parameters are used in the numerical simulation: $\omega_n=10$, $m
 In this case, the initial condition for acceleration $\ddot{u}\left(0\right)=-120$ needs to be properly assigned, which follows from the equilibrium equation at $t=0$ with $f(0)=0$.
 How this initial condition is assigned is an implementation detail and is not discussed here.
 This is generally not a concern if the global time integration is self-starting.
-The exact reference solution used to compute the errors is obtained from the roots of the characteristic cubic as in Appendix~\ref{app:analytical}.
+The exact reference solution used to compute the errors is obtained from the roots of the characteristic cubic as in \ref{app:analytical}.
 
 \figref{fig:sdof} shows the displacement history of the SDOF system with various time step sizes $\Delta{}t$ and the corresponding error convergence rate.
 It is clear that second-order convergence of the Newmark method used here is retained.
@@ -64,8 +64,8 @@ To verify the formulation beyond the scalar oscillator and frequency-domain iden
 free vibration with $\bu(0)=[1,\,0]^\mT$ and $\bv(0)=\mb{0}$, and the UDD formulation with $m=-2$ and $s=10$.
 An independent reference solution is obtained by integrating the six-state augmented system $\mb{x}=[\bu^\mT,\bv^\mT,\bbf^\mT]^\mT$,
 \begin{gather}
-    \dot{\bu}=\bv,\qquad
-    \mb{M}\dot{\bv}=-\left(1-\frac{m}{s}\right)\mb{K}\bu-\bbf,\qquad
+    % \dot{\bu}=\bv,\qquad
+    \mb{M}\ba=-\left(1-\frac{m}{s}\right)\mb{K}\bu-\bbf,\qquad
     \dot{\bbf}=-s\bbf+m\mb{K}\bu,
 \end{gather}
 using the classical fourth-order Runge--Kutta method with a reference step $\Delta t_{\mathrm{ref}}=5\times10^{-6}$~s.
@@ -99,7 +99,7 @@ For lightly damped systems whose storage stiffness remains close to the static s
 The parameter sets in \tabref{tab:constant_five} and \tabref{tab:constant_six} were obtained by fitting this rational loss expression to a constant target value over the stated frequency interval on a logarithmically spaced frequency grid.
 For fixed poles $s_j$, the coefficients $m_j$ enter linearly and are determined by linear least squares; the poles are then adjusted by nonlinear least squares subject to $\Re(s_j)>0$.
 The unprimed positive parameters $(m_j,s_j)$ are the velocity-driven parameters of \secref{sec:v_dep_k}.
-No separate fit is performed for the primed parameters, which are obtained directly as the reciprocal-expansion coefficients of the unprimed parameters through \eqsref{eq:rate_eqv}; Appendix~\ref{app:map} instead maps directly between the physical UDD and UDA parameters and is not the routine that returns the reciprocal coefficients themselves.
+No separate fit is performed for the primed parameters, which are obtained directly as the reciprocal-expansion coefficients of the unprimed parameters through \eqsref{eq:rate_eqv}; \ref{app:map} instead maps directly between the physical UDD and UDA parameters and is not the routine that returns the reciprocal coefficients themselves.
 The primed negative pairs $(m'_j,s'_j)$ can be used directly as the parameters of \secref{sec:v_dep_m}, while the corresponding acceleration-driven parameters in \eqsref{eq:a_final} are $m^a_j=-s'_jm'_j$ and $s^a_j=s'_j$.
 The quoted values are rounded to five significant digits.
 \begin{table}[htb]
