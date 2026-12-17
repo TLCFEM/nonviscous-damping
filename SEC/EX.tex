@@ -101,10 +101,10 @@ For fixed poles $s_j$, the coefficients $m_j$ enter linearly and are determined 
 The unprimed positive parameters $(m_j,s_j)$ are the velocity-driven parameters of \secref{sec:v_dep_k}.
 No separate fit is performed for the primed parameters, which are obtained directly as the reciprocal-expansion coefficients of the unprimed parameters through \eqsref{eq:rate_eqv}; Appendix~\ref{app:map} instead maps directly between the physical UDD and UDA parameters and is not the routine that returns the reciprocal coefficients themselves.
 The primed negative pairs $(m'_j,s'_j)$ can be used directly as the parameters of \secref{sec:v_dep_m}, while the corresponding acceleration-driven parameters in \eqsref{eq:a_final} are $m^a_j=-s'_jm'_j$ and $s^a_j=s'_j$.
-The quoted values are rounded to four significant digits.
+The quoted values are rounded to five significant digits.
 \begin{table}[htb]
     \centering\footnotesize
-\caption{Parameter sets for the narrow-band equivalence test. The target specific damping factor is \SI{5}{\percent} over \num{0.1}--\num{100} rad/s. The unprimed positive $(m_j,s_j)$ are the velocity-driven parameters of \eqsref{eq:v_final}; the primed negative $(m'_j,s'_j)$ are reciprocal-expansion coefficients satisfying \eqsref{eq:rate_eqv} and can be used as the parameters of \secref{sec:v_dep_m}. The corresponding acceleration-driven parameters are $m^a_j=-s'_jm'_j$ and $s^a_j=s'_j$.}\label{tab:constant_five}
+\caption{Parameter sets for the narrow-band equivalence test. The target specific damping factor is \SI{5}{\percent} over \num{0.1}--\num{100} rad/s. The unprimed positive $(m_j,s_j)$ are the velocity-driven parameters of \eqsref{eq:v_final}; the primed negative $(m'_j,s'_j)$ are reciprocal-expansion coefficients satisfying \eqsref{eq:rate_eqv} and can be used as the parameters of \secref{sec:v_dep_m}. The primed coefficients form a separate set ordered by ascending $s'_j$; they are not paired row-by-row with the unprimed coefficients. For each primed pair, the corresponding acceleration-driven parameters are $m^a_j=-s'_jm'_j$ and $s^a_j=s'_j$.}\label{tab:constant_five}
 \begin{tabular}{cccc}
 \toprule
 $m_j$ & $s_j$ & $m'_j$ & $s'_j$ \\\midrule
@@ -136,7 +136,7 @@ This upper bound is controlled by the summation $\sum{}m_j$, which roughly corre
 To illustrate, the following parameters are used to approximate a constant specific damping factor of \SI{8}{\percent} with a wider approximation range from \num{0.001} rad/s to \num{1000} rad/s.
 \begin{table}[htb]
     \centering\footnotesize
-\caption{Parameter sets for the wide-band equivalence test, using the same parameter convention as \tabref{tab:constant_five}}\label{tab:constant_six}
+\caption{Parameter sets for the wide-band equivalence test, using the same parameter convention as \tabref{tab:constant_five}; the primed coefficients are again a separate set, not row-wise paired with the unprimed coefficients.}\label{tab:constant_six}
 \begin{tabular}{cccc}
 \toprule
 $m_j$ & $s_j$ & $m'_j$ & $s'_j$ \\\midrule
