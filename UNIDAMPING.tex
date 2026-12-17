@@ -2,7 +2,7 @@
 % !TeX TXS-program:compile = txs:///pdflatex/[--shell-escape]
 \documentclass[3p,11pt,fleqn,review,sort&compress]{elsarticle}
 \bibliographystyle{elsarticle-num-names}
-\usepackage{amsmath,amsfonts,amssymb,siunitx,float,subcaption,setspace,booktabs,diagbox,bm,mathtools,url,fontawesome5,xcolor,minted,algorithm,algpseudocode,lineno}
+\usepackage{amsmath,amsfonts,amssymb,siunitx,float,subcaption,setspace,booktabs,diagbox,bm,mathtools,url,fontawesome5,xcolor,minted,algorithm,algpseudocode,lineno,array}
 \definecolor{manni-bg}{RGB}{240,243,243}
 \usemintedstyle{manni}
 \journal{}
@@ -75,7 +75,7 @@ Several choices of the driving field are examined, including displacement-, velo
 For each formulation, the frequency-domain response is derived to identify the corresponding storage and loss stiffnesses, admissible complex conjugate parameter pairs, stability and dissipation requirements, and asymptotic behaviour.
 The analysis shows that some direct formulations must be augmented by algebraic correction terms to recover the correct static stiffness, while reciprocal formulations can be converted into each other through transformed damping parameters.
 A trapezoidal update of the damping history variables is then embedded into a standard direct integration workflow, yielding a modified residual and a consistent tangent effective stiffness without increasing the size of the original system.
-Numerical examples involving single-degree-of-freedom oscillators, broadband damping approximations, and a large finite element model verify the equivalence of selected formulations, demonstrate second-order convergence, and illustrate the computational advantages and practical limitations of the proposed alternatives.
+Linear elastic numerical examples involving single- and two-degree-of-freedom oscillators, broadband damping approximations, and a large finite element model verify the equivalence of selected formulations, demonstrate second-order convergence against independent reference solutions, and illustrate the computational advantages and practical limitations of the proposed alternatives.
 \end{linenumbers}
 \end{abstract}
 \begin{keyword}

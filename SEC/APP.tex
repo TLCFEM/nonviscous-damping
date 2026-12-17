@@ -1,6 +1,7 @@
-\section{Parameter Transform}
+\section{Parameter Transform}\label{app:map}
 The parameter set of one system can be transformed into the corresponding parameter set of the other system between \eqsref{eq:u_final} and \eqsref{eq:a_final}.
-The following \faPython~\texttt{Python} function implements the conversion between the two parameter sets.
+The following \faPython~\texttt{Python} function implements the conversion from the physical UDD parameters of \eqsref{eq:u_final} to the physical UDA parameters of \eqsref{eq:a_final}, and vice versa, using the reciprocal construction described in \secref{sec:a_dep} and \secref{sec:v_dep_m}.
+For example, \texttt{map([-2], [10])} returns the UDA parameters $(25/18,\,25/3)$ corresponding to the UDD parameters $m=-2$, $s=10$.
 \begin{minted}[baselinestretch=1,breaklines,frame=lines,linenos,fontsize=\footnotesize,bgcolor=manni-bg]{python3}
 #!/usr/bin/env python3
 
@@ -28,7 +29,7 @@ def map(m, s):
 if __name__ == "__main__":
     print(map([-2], [10]))
 \end{minted}
-\section{Analytical Solution}
+\section{Analytical Solution (SDOF System)}\label{app:analytical}
 Consider the SDOF system following \eqsref{eq:u_final} under free vibration, with $\omega_n$ denoting the natural frequency, the equation of motion after eliminating $f$ can be expressed as
 \begin{gather}
 \dddot{u}+s\ddot{u}+\left(1-\dfrac{m}{s}\right)\omega_n^2\dot{u}+s\omega_n^2u=0.
