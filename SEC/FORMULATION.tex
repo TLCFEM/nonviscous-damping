@@ -1,147 +1,129 @@
-\section{A General Nonviscous Damping Formulation}
-Consider the general equation of motion of a dynamic system under an external load $\bp\left(t\right)$,
-\begin{gather}
-    \br\left(\bu,\bv,\ba\right)=\bp\left(t\right),
-\end{gather}
-where $\br=\br\left(\bu,\bv,\ba\right)$ is the overall resistance of the system, accounting for contributions from displacement $\bu$, velocity $\bv$ and acceleration $\ba$.
-Assuming that the contributions of $\bu$, $\bv=\dot{\bu}$, and $\ba=\ddot{\bu}$ are separable, there is no coupling among them, the resistance $\br$ can be then divided into three components
-\begin{gather}
-    \br=\br_{\bu}+\br_{\bv}+\br_{\ba},
-\end{gather}
-where $\br_{\baleph}=\br_{\baleph}\left(\baleph\right)$ is a function of $\baleph\in\left\{\bu,\bv,\ba\right\}$.
-Additional energy-dissipating terms can be introduced, for example,
+\section{Linear Nonviscous Damping Formulations}\label{sec:formulation}
+Consider a linear dynamic system under an external load $\bp\left(t\right)$,
 \begin{gather}\label{eq:general_eom}
-\boxed{\br+\bbf=\bp,}
+\boxed{\mb{M}\ba+\mb{K}\bu+\sum\bbf_j=\bp,}
 \end{gather}
-where $\bbf$ can be additively decomposed as
-\begin{gather}
-    \bbf=\sum\bbf_j.
-\end{gather}
-Each term $\bbf_j$ is assumed to be governed by a first-order differential equation such that
-\begin{gather}\label{eq:general_de}
-    g\left(\dot{\bbf}_j,\bbf_j,\by_j\right)=\mb{0},
-\end{gather}
-where $\by_j=\by_j\left(\bu,\bv,\ba\right)$ is an internal field.
-
-For simplicity, throughout this work we assume that each $\bbf_j$ is governed by the following linear differential equation:
+where $\bu$, $\bv=\dot{\bu}$ and $\ba=\ddot{\bu}$ are the displacement, velocity and acceleration vectors, $\mb{M}$ and $\mb{K}$ are constant symmetric mass and stiffness matrices, and $\bbf_j$ are additive energy-dissipating forces. Here, and throughout, summation over the index $j$ is implied.
+Each force $\bbf_j$ is governed by a first-order differential equation,
 \begin{gather}\label{eq:linear_de}
-    \dot{\bbf}_j=-s_j\bbf_j+m_j\by_j
+    \dot{\bbf}_j=-s_j\bbf_j+m_j\by_j,
 \end{gather}
-where $s_j\in\mathbb{R}$ and $m_j\in\mathbb{R}$ are real scalar parameters that control the response.
-Both can be extended to the complex domain $\mathbb{C}$, subject to additional conditions, as discussed below.
-The parameter $s_j$ has dimensions of inverse time, $[s_j]=T^{-1}$, whereas the dimensions of $m_j$ depend on the selected driving field $\by_j$: $m_j$ is always chosen such that $m_j\by_j$ has dimensions of force per unit time, matching the left-hand side of \eqsref{eq:linear_de}.
-Consequently, the same symbol $m_j$ may represent different physical quantities in different formulations; where this distinction is important it is stated explicitly.
-To ensure stability, the poles $s_j$ must satisfy the necessary condition $\Re\left(s_j\right)>0$.
-It is also assumed that the initial condition for $\bbf_j$ is trivial; that is, $\bbf_j\left(0\right)=\mb{0}$.
-\subsection{Formulation 1}\label{sec:u_dep}
-For ease of discussion, we consider the linear version of \eqsref{eq:general_eom} under free vibration ($\bp=\mb{0}$), thus
+where $s_j$ and $m_j$ are scalar parameters and $\by_j$ is the driving field. In this work, $\by_j$ is chosen from the linear force-like fields
 \begin{gather}
+    \by_j\in\left\{\mb{K}\bu,\ \mb{K}\bv,\ \mb{M}\ba,\ \mb{M}\dot{\ba}\right\}.
+\end{gather}
+Consequently, $s_j$ and $m_j$ both have dimensions of inverse time, $[s_j]=[m_j]=T^{-1}$, and the balance in \eqsref{eq:linear_de} is dimensionally consistent for every formulation.
+The same symbol $m_j$ is used for the coefficient associated with the selected driving field; when different formulations are compared, superscripts $\mathrm{u}$, $\mathrm{v}$ and $\mathrm{a}$ distinguish the displacement-, velocity- and acceleration-driven parameter sets, respectively, and primed symbols $(m'_j,s'_j)$ denote the reciprocal-expansion parameters introduced in \eqsref{eq:rate_eqv}.
+For stability, the poles satisfy $\Re\left(s_j\right)>0$.
+The initial condition is $\bbf_j\left(0\right)=\mb{0}$.
+Throughout the frequency-domain derivations below, conventional viscous damping is absent and harmonic response is written as $\exp\left(i\omega{}t\right)$.
+
+\subsection{Complex-Conjugate Parameters}\label{sec:complex}
+The frequency-domain expressions derived below hold for real parameters $m_j,s_j\in\mathbb{R}$ as well as for complex parameters occurring in conjugate pairs,
+\begin{gather}
+    m_{j+1}=\overline{m_j},\qquad s_{j+1}=\overline{s_j}.
+\end{gather}
+For a conjugate pair, the sums appearing in the storage and loss stiffness expressions are real, so the algebraic expressions derived for real parameters carry over to the pair sum. For example, using $\Re(z)=\Re(\bar z)$, the contribution of a pair to the real part of the summed rational coefficient is
+\begin{gather}
+    \Re\left(\dfrac{m_j}{s_j+i\omega}+\dfrac{m_{j+1}}{s_{j+1}+i\omega}\right)
+    =\Re\left(\dfrac{m_j}{s_j+i\omega}+\dfrac{m_j}{s_j-i\omega}\right)
+    =\Re\left(\dfrac{2s_jm_j}{s_j^2+\omega^2}\right),
+\end{gather}
+which equals $\Re\left(\dfrac{s_jm_j}{s_j^2+\omega^2}+\dfrac{s_{j+1}m_{j+1}}{s_{j+1}^2+\omega^2}\right)$.
+The conjugate-pair construction preserves the algebraic frequency-domain form, but it does not by itself guarantee dissipation: $\Re(m_j)<0$ or $\Re(m_j)>0$ alone is not sufficient when the parameters are complex, and the loss stiffness must be verified over the frequency range of interest.
+Unless stated otherwise, the sign conditions quoted below apply to real parameters; for complex conjugate pairs the frequency-dependent loss stiffness must be checked directly.
+
+\subsection{Displacement-Driven Stiffness-Weighted Form}\label{sec:u_dep}
+Consider first $\by_j=\mb{K}\bu$ under free vibration ($\bp=\mb{0}$),
+\begin{gather}\label{eq:u_formulation}
     \left\{\begin{array}{l}
         \mb{M}\ba+\mb{K}\bu+\sum\bbf_j=\mb{0}, \\
-        \dot{\bbf}_j=-s_j\bbf_j+m_j\mb{K}\bu,
+        \dot{\bbf}_j=-s_j\bbf_j+m_j\mb{K}\bu.
     \end{array}\right.
 \end{gather}
-with $\by_j=\mb{K}\bu$ and real parameters $s_j$ and $m_j$.
-Assuming harmonic solutions for both $\bu$ and $\bbf_j$,
+Assuming harmonic solutions
 \begin{gather}\label{eq:harmonic_solution}
     \bu\left(t\right)=\mb{U}\left(\omega\right)\exp\left(i\omega{}t\right),\qquad
     \bbf_j\left(t\right)=\mb{F}_j\left(\omega\right)\exp\left(i\omega{}t\right),
 \end{gather}
-the second expression can be written in the frequency domain as
+the internal-variable equation gives
 \begin{gather}
     i\omega\mb{F}_j=-s_j\mb{F}_j+m_j\mb{K}\mb{U},
+    \qquad
+    \mb{F}_j=\dfrac{m_j}{s_j+i\omega}\mb{K}\mb{U}.
 \end{gather}
-so that $\mb{F}_j=\dfrac{m_j}{s_j+i\omega}\mb{K}\mb{U}$.
-Substituting this into the first expression, the characteristic equation can then be derived as
+Substituting this result into the equation of motion yields the characteristic equation
 \begin{gather}\label{eq:disp_cha}
     \det\left(\left(1+\sum\dfrac{m_j}{s_j+i\omega}\right)\mb{K}-\omega^2\mb{M}\right)=0.
 \end{gather}
-The dynamic stiffness $\mb{K}^*$ is
+The dynamic stiffness $\mb{K}^*$ is therefore
 \begin{gather}
     \mb{K}^*=\left(1+\sum\dfrac{m_j}{s_j+i\omega}\right)\mb{K}
+    =\mb{K}'+\mb{K}''i,
 \end{gather}
 with storage stiffness $\mb{K}'$ and loss stiffness $\mb{K}''$
 \begin{gather}\label{eq:u_stiffnesses}
     \mb{K}'=\left(1+\sum\dfrac{s_jm_j}{s_j^2+\omega^2}\right)\mb{K},\qquad
-    \mb{K}''=-\sum\dfrac{m_j\omega}{s_j^2+\omega^2}\mb{K}
+    \mb{K}''=-\sum\dfrac{m_j\omega}{s_j^2+\omega^2}\mb{K}.
 \end{gather}
-such that $\mb{K}^*=\mb{K}'+\mb{K}''i$.
-%The ratio $\eta_u$ between them is
-%\begin{gather}
-%\eta_u=-\dfrac{\sum\dfrac{m_j\omega}{s_j^2+\omega^2}}{1+\sum\dfrac{s_jm_j}{s_j^2+\omega^2}}.
-%\end{gather}
 The limiting cases are
-\begin{gather}
+\begin{gather}\label{eq:u_limits}
     \lim\limits_{\omega\rightarrow0}\mb{K}'=\left(1+\sum\dfrac{m_j}{s_j}\right)\mb{K},\qquad
     \lim\limits_{\omega\rightarrow\infty}\mb{K}'=\mb{K}.
 \end{gather}
 For real parameters with $s_j>0$, $m_j<0$ is required to ensure that $\mb{K}''$ is positive semidefinite and the system is dissipative.
 Physically, $\bbf_j$ represent filtered hysteretic resistance forces and must be exerted against motion in order to dissipate energy.
 Accordingly, the storage stiffness $\mb{K}'$ softens at low frequencies (since $m_j<0$ and $s_j>0$) and approaches the original stiffness $\mb{K}$ at high frequencies.
-For complex conjugate parameter pairs, the condition $\Re(m_j)<0$ alone is not sufficient to guarantee dissipativity; the loss stiffness must be verified to remain positive semidefinite over the frequency range of interest.
-\subsection{Guaranteed Energy Dissipation}\label{sec:kinematic}
-The choice $\by_j=\mb{K}\bu$ yields a dynamic stiffness proportional to the exact stiffness matrix $\mb{K}$, enabling the definition of a scalar loss ratio and, potentially, an equivalent damping factor.
-This interpretation, however, relies on the presence of a constant, positive-definite linear elastic stiffness matrix.
-In a nonlinear response with stiffness degradation or damage-induced softening, the tangent stiffness is not constant and the filtered restoring force is no longer simply a phase-shifted version of the elastic restoring force; the incremental work over a cycle is not guaranteed to be positive, so the displacement-driven formulation may inject energy into the system rather than dissipate it.
-This motivates formulations driven directly by kinematic fields, for which dissipativity does not rely on the properties of $\mb{K}$.
 
-To ensure a dissipative system, repeating this procedure with $\by_j=\bu$ gives the following stiffnesses:
+\subsection{Static Correction}\label{sec:fix}
+A consistent formulation must approach the static stiffness at zero frequency.
+Equation~\eqref{eq:u_limits} shows that the displacement-driven form satisfies this requirement only if $\sum m_j/s_j=0$.
+This is remedied by introducing algebraic correction terms $\bh_j$ satisfying
 \begin{gather}
-    \mb{K}'=\mb{K}+\sum\dfrac{s_j\tilde{m}_j}{s_j^2+\omega^2}\mb{I},\qquad
-    \mb{K}''=-\sum\dfrac{\tilde{m}_j\omega}{s_j^2+\omega^2}\mb{I}.
+    s_j\bh_j=-m_j\mb{K}\bu,
 \end{gather}
-Here, and in the remainder of this subsection, the coefficient is denoted by $\tilde{m}_j$ to emphasize that for $\by_j=\bu$ it has dimensions of stiffness divided by time, $[\tilde{m}_j]=[\mb{K}]\mkern1mu T^{-1}$, rather than $T^{-1}$ as for $\by_j=\mb{K}\bu$ or $\by_j=\mb{M}\ba$.
-With this interpretation, $\tilde{m}_j\bu$ has dimensions of force per unit time, so the balance in \eqsref{eq:linear_de} remains dimensionally consistent.
-Under this choice, the loss stiffness $\mb{K}''$ becomes independent of the static stiffness $\mb{K}$.
-Although a scalar loss ratio can no longer be defined, the formulation guarantees positive energy dissipation for real parameters with $\tilde{m}_j<0$ and $s_j>0$, independently of the current stiffness state.
-For complex conjugate parameter pairs, $\Re(\tilde{m}_j)<0$ alone is not sufficient; dissipativity must again be verified from the frequency-dependent loss stiffness over the range of interest.
-Analogous dimensional adjustments apply to the other kinematic driving fields $\by_j\in\{\bv,\ba\}$; the parameter values quoted in the following sections are understood in the units implied by the selected $\by_j$ so that $m_j\by_j$ is always a force per unit time.
-\subsection{Complex Realm Extension}
-The above analyses assume $s_j$ and $m_j$ are real scalars.
-The following extension to conjugate complex parameter pairs was introduced in \citet{Chang2024} and is summarized here for completeness.
-If $m_j$ and $s_j$ occur in conjugate pairs, for example,
-\begin{gather}
-    \boxed{
-    m_j\in\mathbb{C},\qquad
-    s_j\in\mathbb{C},\qquad
-    m_{j+1}=\overline{m_j},\qquad
-    s_{j+1}=\overline{s_j},}
+so that the corrected system is
+\begin{gather}\label{eq:u_right}
+    \left\{\begin{array}{l}
+        \mb{M}\ba+\mb{K}\bu+\sum\bbf_j+\sum\bh_j=\mb{0}, \\
+        \dot{\bbf}_j=-s_j\bbf_j+m_j\mb{K}\bu,\\
+        s_j\bh_j=-m_j\mb{K}\bu.
+    \end{array}\right.
 \end{gather}
-then the corresponding expressions for storage and loss stiffnesses still hold.
-For example, the real part is
-\begin{multline}
-\Re\left(\dfrac{m_j}{s_j+i\omega}+\dfrac{m_{j+1}}{s_{j+1}+i\omega}\right)
-=\Re\left(\dfrac{m_j}{s_j+i\omega}+\dfrac{\overline{m_j}}{\overline{s_j}+i\omega}\right)
-\\=\Re\left(\dfrac{m_j}{s_j+i\omega}+\overline{\dfrac{m_j}{s_j-i\omega}}\right)
-=\Re\left(\dfrac{m_j}{s_j+i\omega}+\dfrac{m_j}{s_j-i\omega}\right)
-=\Re\left(\dfrac{2s_jm_j}{s_j^2+\omega^2}\right)
-\\=\Re\left(\dfrac{s_jm_j}{s_j^2+\omega^2}+\dfrac{s_jm_j}{s_j^2+\omega^2}\right)
-=\Re\left(\dfrac{s_jm_j}{s_j^2+\omega^2}+\overline{\dfrac{s_jm_j}{s_j^2+\omega^2}}\right)
-=\Re\left(\dfrac{s_jm_j}{s_j^2+\omega^2}+\dfrac{s_{j+1}m_{j+1}}{s_{j+1}^2+\omega^2}\right).
-\end{multline}
-This implies that the parameters $s_j$ and $m_j$ can be extended to the complex domain, provided that they occur in conjugate pairs.
-In the following, we therefore assume $s_j\in\mathbb{C}$ and $m_j\in\mathbb{C}$, with this additional constraint implied.
-Again, a stable system requires $\Re\left(s_j\right)>0$.
-The conjugate-pair construction preserves the algebraic frequency response, but it does not by itself guarantee dissipation: $\Re(m_j)<0$ alone is not sufficient to ensure a nonnegative loss stiffness when the parameters are complex.
-Unless stated otherwise, the sign conditions for dissipativity quoted below apply to real parameters, or are to be verified directly from the frequency-dependent loss stiffness over the frequency range of interest for complex pairs.
-\subsection{Formulation 2}\label{sec:a_dep}
-Alternatively, one can choose $\by_j=\mb{M}\ba$.
-The system becomes
+The corresponding dynamic stiffness is
 \begin{gather}
+    \mb{K}^*=\left(1-\sum\dfrac{m_j}{s_j}+\sum\dfrac{m_j}{s_j+i\omega}\right)\mb{K}
+    =\left(1-\sum\dfrac{m_j}{s_j}\dfrac{i\omega}{s_j+i\omega}\right)\mb{K},
+\end{gather}
+with storage and loss stiffnesses
+\begin{gather}\label{eq:u_right_stiffnesses}
+    \mb{K}'=\left(1-\sum\dfrac{m_j}{s_j}+\sum\dfrac{s_jm_j}{s_j^2+\omega^2}\right)\mb{K},\qquad
+    \mb{K}''=-\sum\dfrac{m_j\omega}{s_j^2+\omega^2}\mb{K}.
+\end{gather}
+With this correction,
+\begin{gather}\label{eq:u_right_limits}
+    \lim\limits_{\omega\rightarrow0}\mb{K}'=\mb{K},\qquad
+    \lim\limits_{\omega\rightarrow\infty}\mb{K}'=\left(1-\sum\dfrac{m_j}{s_j}\right)\mb{K}.
+\end{gather}
+The low-frequency static limit is thus recovered, while the storage stiffness hardens at high frequencies for $m_j<0$.
+
+\subsection{Acceleration-Driven Mass-Weighted Form}\label{sec:a_dep}
+Alternatively, choose $\by_j=\mb{M}\ba$, for which the system becomes
+\begin{gather}\label{eq:a_formulation}
     \left\{\begin{array}{l}
         \mb{M}\ba+\mb{K}\bu+\sum\bbf_j=\mb{0}, \\
         \dot{\bbf}_j=-s_j\bbf_j+m_j\mb{M}\ba.
     \end{array}\right.
 \end{gather}
-Adopting a similar approach, the characteristic equation can be derived as
+Adopting the same harmonic procedure, the characteristic equation is
 \begin{gather}\label{eq:acc_cha}
     \det\left(\dfrac{1}{1+\sum\dfrac{m_j}{s_j+i\omega}}\mb{K}-\omega^2\mb{M}\right)=0.
 \end{gather}
-The magnitude of the loss ratio remains the same because the scalar coefficient is the reciprocal of that in the previous case.
+The magnitude of the loss ratio is unchanged because the scalar coefficient is the reciprocal of that in the displacement-driven case.
 For real parameters with $s_j>0$, a dissipative system requires $m_j>0$; for complex conjugate pairs, $\Re\left(m_j\right)>0$ alone is not sufficient and the loss stiffness must be verified over the relevant frequency range.
 
-It is possible to show that \eqsref{eq:acc_cha} can be rewritten in the same form as \eqsref{eq:disp_cha} with transformed parameters.
-Rewriting the scalar coefficient in matrix form with $\mb{s}=\begin{bmatrix}
+Equation \eqsref{eq:acc_cha} can be rewritten in the form of \eqsref{eq:disp_cha} with transformed parameters.
+Writing the scalar coefficient in matrix form with $\mb{s}=\begin{bmatrix}
         s_1 & s_2 & \cdots
     \end{bmatrix}^\mT$ and $\mb{m}=\begin{bmatrix}
         m_1 & m_2 & \cdots
@@ -151,56 +133,35 @@ Rewriting the scalar coefficient in matrix form with $\mb{s}=\begin{bmatrix}
         \dfrac{1}{1+\sum\dfrac{m_j}{s_j+i\omega}} & =\left(1+\mb{1}^\mT\diag{\mb{s}+i\omega}^{-1}\mb{m}\right)^{-1} \\&=1-\mb{1}^\mT\left(\diag{\mb{s}+i\omega}+\mb{m}\mb{1}^\mT\right)^{-1}\mb{m}.
     \end{split}
 \end{gather}
-Assuming the matrix $\diag{\mb{s}}+\mb{m}\mb{1}^\mT$ is neither defective nor degenerate, which is always possible by carefully selecting parameters $s_j$ and $m_j$, and denoting its eigenvalues as $\hat{s}_j$ and the corresponding left and right eigenvectors as $\mb{\phi}^l_j$ and $\mb{\phi}^r_j$, then
+Assuming that the matrix $\diag{\mb{s}}+\mb{m}\mb{1}^\mT$ is neither defective nor degenerate, which can be ensured by the choice of parameters $s_j$ and $m_j$, and denoting its eigenvalues by $\hat{s}_j$ and the corresponding left and right eigenvectors by $\mb{\phi}^l_j$ and $\mb{\phi}^r_j$, one obtains
 \begin{gather}
-    \dfrac{1}{1+\sum\dfrac{m_j}{s_j+i\omega}}=1+\sum\dfrac{\hat{m}_j}{\hat{s}_j+i\omega}\qquad\text{with}\quad{}\hat{m}_j=-\dfrac{\left\langle\mb{1},\mb{\phi}^r_j\right\rangle\left\langle\mb{\phi}^l_j,\mb{m}\right\rangle}{\left\langle\mb{\phi}^r_j,\mb{\phi}^l_j\right\rangle}.
+    \dfrac{1}{1+\sum\dfrac{m_j}{s_j+i\omega}}=1+\sum\dfrac{\hat{m}_j}{\hat{s}_j+i\omega}
+    \qquad\text{with}\quad{}
+    \hat{m}_j=-\dfrac{\left\langle\mb{1},\mb{\phi}^r_j\right\rangle\left\langle\mb{\phi}^l_j,\mb{m}\right\rangle}{\left\langle\mb{\phi}^r_j,\mb{\phi}^l_j\right\rangle}.
 \end{gather}
+For suitable sets of $s_j$ and $m_j$, it is therefore possible to find the corresponding sets $\hat{s}_j$ and $\hat{m}_j$ to convert between \eqsref{eq:acc_cha} and the uncorrected displacement-driven form \eqsref{eq:disp_cha}.
+Even if the input pairs are real, $m_j,s_j\in\mathbb{R}$, the corresponding $\hat{m}_j$ and $\hat{s}_j$ can be complex because $\hat{s}_j$, being eigenvalues of $\diag{\mb{s}}+\mb{m}\mb{1}^\mT$, are not necessarily real.
+The reciprocal-expansion symbols $(m'_j,s'_j)$ are reserved for the different transformation \eqsref{eq:rate_eqv} introduced in \secref{sec:v_dep_m}.
+In the absence of other energy-dissipating actions, the two uncorrected formulations are equivalent in this linear setting.
+This equivalence may offer numerical advantages when the mass matrix is constant and sparser than the stiffness matrix, particularly under a lumped-mass formulation.
+It holds for linear free vibration with constant $\mb{K}$ and $\mb{M}$; for forced vibration, the external load must be transformed consistently, as discussed in \secref{sec:forced}.
 
-For suitable sets of $s_j$ and $m_j$, it is therefore possible to find the corresponding sets $\hat{s}_j$ and $\hat{m}_j$ to convert between \eqsref{eq:acc_cha} and \eqsref{eq:disp_cha}.
-This process naturally extends the definition of $s_j$ and $m_j$ to the complex domain.
-Even if the input pairs are real, for example, $s_j,m_j\in\mathbb{R}$, the corresponding $\hat{s}_j$ and $\hat{m}_j$ can be complex because $\hat{s}_j$, which are eigenvalues of the matrix $\diag{\mb{s}}+\mb{m}\mb{1}^\mT$, are not necessarily real.
-Throughout the remainder of the paper, the reciprocal-expansion symbols $(m'_j,s'_j)$ are reserved for the different expansion \eqsref{eq:rate_eqv} introduced in \secref{sec:v_dep_m} and used in \secref{sec:ex_equivalence}.
-In the absence of other energy-dissipating actions, the two formulations are thus equivalent in this linear setting.
-This equivalence may offer numerical advantages when the mass matrix is constant, as is often the case, and sparser than the stiffness matrix, particularly under a lumped-mass formulation.
-Note that this equivalence is established for linear free vibration with constant $\mb{K}$ and $\mb{M}$ and does not generally carry over to nonlinear response, as discussed in \secref{sec:nonlinear_variants}.
-For forced vibration, the external load $\bp$ must be properly transformed to ensure the same equivalence; see the later discussion.
-\subsection{Wrong Asymptotic Behaviour}\label{sec:fix}
-The fundamental consistency requirement states that $\mb{K}^*$ (or $\mb{K}'$) must approach the static stiffness $\mb{K}$ at low frequencies, that is, $\lim\limits_{\omega\rightarrow0}\mb{K}^*=\mb{K}$, to ensure the system behaves as expected under (quasi-)static loading conditions.
-However, $\mb{K}'$ fails to meet this requirement in \eqsref{eq:u_stiffnesses}.
-The formulation must therefore be augmented to address this issue, for example, by introducing non-trivial terms $\bh_j$ to cancel the contribution of $\sum\dfrac{m_j}{s_j}\mb{K}$ at low frequencies, resulting in
-\begin{gather}\label{eq:u_right}
-    \left\{\begin{array}{l}
-        \mb{M}\ba+\mb{K}\bu+\sum\bbf_j+\sum\bh_j=\mb{0}, \\
-        \dot{\bbf}_j=-s_j\bbf_j+m_j\mb{K}\bu,\\
-s_j\bh_j=-m_j\mb{K}\bu.
-    \end{array}\right.
-\end{gather}
-The corresponding dynamic stiffness $\mb{K}^*$ is
-\begin{gather}
-    \mb{K}^*=\left(1-\sum\dfrac{m_j}{s_j}+\sum\dfrac{m_j}{s_j+i\omega}\right)\mb{K}=\left(1-\sum\dfrac{m_j}{s_j}\dfrac{i\omega}{s_j+i\omega}\right)\mb{K}
-\end{gather}
-with storage stiffness $\mb{K}'$ and loss stiffness $\mb{K}''$
-\begin{gather}
-    \mb{K}'=\left(1-\sum\dfrac{m_j}{s_j}+\sum\dfrac{s_jm_j}{s_j^2+\omega^2}\right)\mb{K},\qquad
-    \mb{K}''=-\sum\dfrac{m_j\omega}{s_j^2+\omega^2}\mb{K}.
-\end{gather}
-With this modification,
-\begin{gather}
-    \lim\limits_{\omega\rightarrow0}\mb{K}'=\mb{K},\qquad
-    \lim\limits_{\omega\rightarrow\infty}\mb{K}'=\left(1-\sum\dfrac{m_j}{s_j}\right)\mb{K}.
-\end{gather}
-
-Due to equivalence, the formulation in \secref{sec:a_dep} also fails to meet the consistency requirement.
-A similar modification shall therefore be applied.
-Only the governing system is presented below, without repeating the lengthy derivations.
+Because the uncorrected acceleration-driven form also fails the static limit, the same algebraic correction is applied:
 \begin{gather}\label{eq:a_right}
     \left\{\begin{array}{l}
         \mb{M}\ba+\mb{K}\bu+\sum\bbf_j+\sum\bh_j=\mb{0}, \\
         \dot{\bbf}_j=-s_j\bbf_j+m_j\mb{M}\ba,\\
-s_j\bh_j=-m_j\mb{M}\ba.
+        s_j\bh_j=-m_j\mb{M}\ba.
     \end{array}\right.
 \end{gather}
-\subsection{Formulation 3}\label{sec:v_dep_k}
+The corresponding dynamic stiffness is
+\begin{gather}\label{eq:a_right_stiffness}
+    \mb{K}^*=\dfrac{1}{1-\sum\dfrac{m_j}{s_j}+\sum\dfrac{m_j}{s_j+i\omega}}\mb{K}
+    =\dfrac{1}{1-\sum\dfrac{m_j}{s_j}\dfrac{i\omega}{s_j+i\omega}}\mb{K},
+\end{gather}
+which satisfies $\lim_{\omega\rightarrow0}\mb{K}^*=\mb{K}$.
+
+\subsection{Velocity-Driven Stiffness-Weighted Form}\label{sec:v_dep_k}
 We now consider $\by_j=\mb{K}\bv$, for which the system becomes
 \begin{gather}\label{eq:vel_formulation}
     \left\{\begin{array}{l}
@@ -208,11 +169,11 @@ We now consider $\by_j=\mb{K}\bv$, for which the system becomes
         \dot{\bbf}_j=-s_j\bbf_j+m_j\mb{K}\bv.
     \end{array}\right.
 \end{gather}
-The characteristic equation can be derived as
+The characteristic equation is
 \begin{gather}\label{eq:vel_cha}
-    \det\left(\left(1+\sum\dfrac{m_ji\omega}{s_j+i\omega}\right)\mb{K}-\omega^2\mb{M}\right)=0.
+    \det\left(\left(1+\sum\dfrac{m_ji\omega}{s_j+i\omega}\right)\mb{K}-\omega^2\mb{M}\right)=0,
 \end{gather}
-Thus,
+which gives
 \begin{gather}
     \mb{K}'=\left(1+\sum\dfrac{m_j\omega^2}{s_j^2+\omega^2}\right)\mb{K},\qquad
     \mb{K}''=\sum\dfrac{s_jm_j\omega}{s_j^2+\omega^2}\mb{K}.
@@ -224,27 +185,36 @@ The limiting cases are
 \end{gather}
 For real parameters with $s_j>0$, a dissipative system requires $m_j>0$; then $\mb{K}''$ is positive semidefinite and the system is dissipative and stable.
 For complex conjugate pairs, $\Re\left(m_j\right)>0$ alone is not sufficient, and the frequency-dependent loss stiffness must be verified over the relevant range.
-Unlike the previous formulations, the storage stiffness $\mb{K}'$ approaches the original stiffness $\mb{K}$ at low frequencies and hardens at high frequencies.
+Unlike the uncorrected displacement- and acceleration-driven forms, the storage stiffness $\mb{K}'$ approaches the original stiffness $\mb{K}$ at low frequencies and hardens at high frequencies.
 
-It is equivalent to \eqsref{eq:u_right} under the termwise parameter mapping
-\begin{gather}
+This formulation is equivalent to the corrected displacement-driven form \eqsref{eq:u_right} under the termwise parameter mapping
+\begin{gather}\label{eq:u_v_map}
     m^v_j=-\dfrac{m^u_j}{s^u_j},\qquad s^v_j=s^u_j,
     \qquad\text{equivalently}\qquad
     m^u_j=-s^u_jm^v_j,\qquad s^u_j=s^v_j,
 \end{gather}
-where the superscripts $u$ and $v$ denote the parameters in \eqsref{eq:u_right} and \eqsref{eq:vel_formulation}, respectively.
+where the superscripts $\mathrm{u}$ and $\mathrm{v}$ denote the parameters in \eqsref{eq:u_right} and \eqsref{eq:vel_formulation}, respectively.
 Indeed, substituting $m^u_j=-s^u_jm^v_j$ and $s^u_j=s^v_j$ into the frequency-domain coefficient of \eqsref{eq:u_right} gives $1+\sum m^v_ji\omega/(s^v_j+i\omega)$, which is the coefficient in \eqsref{eq:vel_cha}.
-By comparing \eqsref{eq:u_right} and \eqsref{eq:vel_formulation}, one can also derive the following third identical formulation.
+Comparing \eqsref{eq:u_right} and \eqsref{eq:vel_formulation} also yields the alternative form
 \begin{gather}\label{eq:vel_formulation_alter}
-\left\{\begin{array}{l}
-\mb{M}\ba+\mb{K}\bu-\sum\dfrac{\dot{\bbf}_j}{s_j}=\mb{0}, \\
-\dot{\bbf}_j=-s_j\bbf_j+m_j\mb{K}\bu.
-\end{array}\right.
+    \left\{\begin{array}{l}
+        \mb{M}\ba+\mb{K}\bu-\sum\dfrac{\dot{\bbf}_j}{s_j}=\mb{0}, \\
+        \dot{\bbf}_j=-s_j\bbf_j+m_j\mb{K}\bu.
+    \end{array}\right.
 \end{gather}
-A careful comparison reveals that \eqsref{eq:vel_formulation_alter} is equivalent to the model proposed by \citet{Huang2019}, which adopts real parameters $s_j$ and $m_j$.
-One shall see that, in essence, this formulation applies an energy-dissipating force $\bbf_j$ that is the filtered version of the stiffness-proportional viscous-damping force $\mb{K}\bv$ (c.f., \eqsref{eq:vel_formulation}).
-\subsection{Formulation 4}\label{sec:v_dep_m}
-Alternatively, for $\by_j=\mb{M}\dot{\ba}$, the corresponding characteristic equation can be expressed as
+Equation \eqsref{eq:vel_formulation_alter} is equivalent to the model proposed by \citet{Huang2019}, which adopts real parameters $s_j$ and $m_j$.
+In essence, \eqsref{eq:vel_formulation} applies an energy-dissipating force $\bbf_j$ that is the filtered version of the stiffness-proportional viscous-damping force $\mb{K}\bv$.
+The additional formulation in \eqsref{eq:vel_formulation_alter} is mathematically identical to \eqsref{eq:vel_formulation} in the linear setting.
+
+\subsection{Reciprocal Rate-Driven Mass-Weighted Form}\label{sec:v_dep_m}
+Alternatively, for $\by_j=\mb{M}\dot{\ba}$, the system is
+\begin{gather}\label{eq:rate_formulation}
+    \left\{\begin{array}{l}
+        \mb{M}\ba+\mb{K}\bu+\sum\bbf_j=\mb{0}, \\
+        \dot{\bbf}_j=-s_j\bbf_j+m_j\mb{M}\dot{\ba},
+    \end{array}\right.
+\end{gather}
+and the characteristic equation can be expressed as
 \begin{gather}\label{eq:vel_cha2}
     \det\left(\mb{K}-\left(1+\sum\dfrac{m_ji\omega}{s_j+i\omega}\right)\omega^2\mb{M}\right)=0,
 \end{gather}
@@ -253,119 +223,122 @@ resulting in the dynamic stiffness
     \mb{K}^*=\dfrac{1}{1+\sum\dfrac{m_ji\omega}{s_j+i\omega}}\mb{K}.
 \end{gather}
 For real parameters with $s_j>0$, the loss stiffness is
-\begin{gather}
+\begin{gather}\label{eq:rate_loss}
     \mb{K}''=-\dfrac{\sum\dfrac{m_js_j\omega}{s_j^2+\omega^2}}{\left|1+\sum\dfrac{m_ji\omega}{s_j+i\omega}\right|^2}\mb{K},
 \end{gather}
-so that dissipativity requires $m_j<0$, the opposite sign to the velocity-driven formulation \eqsref{eq:vel_formulation}.
+so dissipativity requires $m_j<0$, the opposite sign to the velocity-driven formulation \eqsref{eq:vel_formulation}.
 As before, for complex conjugate pairs the sign of $\Re(m_j)$ alone is not sufficient, and dissipativity must be checked over the frequency range of interest.
 
-As in the previous derivation, partial fraction decomposition can be used to find $s'_j$ and $m'_j$ (explicit expressions are not shown for brevity) such that
+Partial fraction decomposition yields reciprocal-expansion parameters $(m'_j,s'_j)$ such that
 \begin{gather}\label{eq:rate_eqv}
-    \dfrac{1}{1+\sum\dfrac{m_ji\omega}{s_j+i\omega}}=1+\sum\dfrac{m'_ji\omega}{s'_j+i\omega}.
+    \dfrac{1}{1+\sum\dfrac{m_ji\omega}{s_j+i\omega}}
+    =1+\sum\dfrac{m'_ji\omega}{s'_j+i\omega}.
 \end{gather}
 The right-hand side has the form of \eqsref{eq:vel_cha} with parameters $(m'_j,s'_j)$; hence \eqsref{eq:vel_cha2} with parameters $(m_j,s_j)$ is equivalent to \eqsref{eq:vel_formulation} with parameters $(m'_j,s'_j)$.
-Conversely, starting from the real positive velocity-driven parameters $(m_j,s_j)$ in \eqsref{eq:vel_formulation}, the reciprocal expansion \eqsref{eq:rate_eqv} yields coefficients $(m'_j,s'_j)$ that can be used as Formulation~4 parameters; in the real-coefficient cases considered in \secref{sec:ex_equivalence} these primed coefficients have $m'_j<0$ and $s'_j>0$ and therefore reproduce the same dissipative response as the original velocity-driven model.
+Conversely, starting from real positive velocity-driven parameters $(m_j,s_j)$ in \eqsref{eq:vel_formulation}, the reciprocal expansion \eqsref{eq:rate_eqv} yields coefficients $(m'_j,s'_j)$ that can be used as the parameters of \eqsref{eq:rate_formulation}; in the real-coefficient cases considered in \secref{sec:ex_equivalence} these primed coefficients have $m'_j<0$ and $s'_j>0$ and therefore reproduce the same dissipative response as the original velocity-driven model.
 In general the reciprocal coefficients may form complex conjugate pairs, in which case dissipativity must again be checked from the loss stiffness rather than from the sign of $\Re(m'_j)$ alone.
-Because computing and storing $\dot{\ba}=\dddot{\bu}$ is typically \textbf{not} supported in analysis frameworks, this practically restrictive formulation is presented solely to establish the equivalence between the two forms.
-If $\dddot{\bu}$ is tracked, the system can leverage the unique characteristics of the mass matrix detailed in the previous sections.
-\subsection{Forced Vibration}
-If the external load $\bp$ is non-trivial, the load must be transformed consistently with the reciprocal parameter mapping. This can be achieved by augmenting the corrected acceleration-driven system \eqsref{eq:a_right}, with parameters $(m^a_j,s^a_j)$ and $\bh_j$ merged into the mass term, by internal load filters $\bq_j$:
-\begin{gather}
+Because computing and storing $\dot{\ba}=\dddot{\bu}$ is typically \textbf{not} supported in analysis frameworks, this formulation is presented solely to establish the equivalence between the reciprocal forms and is not implemented in the numerical examples.
+
+\subsection{Forced Vibration and Load Filtering}\label{sec:forced}
+If the external load $\bp$ is non-trivial, the acceleration-driven form must be augmented by internal load filters to preserve equivalence with the displacement-driven form.
+Using the corrected acceleration-driven system \eqsref{eq:a_right} with parameters $(m^a_j,s^a_j)$ and $\bh_j$ merged into the inertial term, introduce internal load filters $\bq_j$:
+\begin{gather}\label{eq:a_final_forced}
     \left\{\begin{array}{l}
         \left(1-\sum\dfrac{m^a_j}{s^a_j}\right)\mb{M}\ba+\mb{K}\bu+\sum\bbf_j=\left(1-\sum\dfrac{m^a_j}{s^a_j}\right)\bp+\sum\bq_j, \\
         \dot{\bbf}_j=-s^a_j\bbf_j+m^a_j\mb{M}\ba,                                                                                  \\
         \dot{\bq}_j=-s^a_j\bq_j+m^a_j\bp.
     \end{array}\right.
 \end{gather}
-Assuming harmonic solutions for $\bu=\mb{U}\left(\omega\right)\exp\left(i\omega{}t\right)$, $\bbf_j=\mb{F}_j\left(\omega\right)\exp\left(i\omega{}t\right)$, $\bq_j=\mb{Q}_j\left(\omega\right)\exp\left(i\omega{}t\right)$ and $\bp=\mb{P}\left(\omega\right)\exp\left(i\omega{}t\right)$, the equation of motion can be expressed in the frequency domain as
+Assuming harmonic solutions for $\bu$, $\bbf_j$, $\bq_j$ and $\bp$, the equation of motion can be expressed in the frequency domain as
 \begin{gather}\label{eq:forced_freq}
-    \left(\mb{K}-\left(1-\sum\dfrac{m^a_j}{s^a_j}+\sum\dfrac{m^a_j}{s^a_j+i\omega}\right)\omega^2\mb{M}\right)\mb{U}=\left(1-\sum\dfrac{m^a_j}{s^a_j}+\sum\dfrac{m^a_j}{s^a_j+i\omega}\right)\mb{P}.
+    \left(\mb{K}-\left(1-\sum\dfrac{m^a_j}{s^a_j}+\sum\dfrac{m^a_j}{s^a_j+i\omega}\right)\omega^2\mb{M}\right)\mb{U}
+    =\left(1-\sum\dfrac{m^a_j}{s^a_j}+\sum\dfrac{m^a_j}{s^a_j+i\omega}\right)\mb{P}.
 \end{gather}
 Define the scalar coefficient
 \begin{gather}
-    A_a\left(\omega\right)=1-\sum\dfrac{m^a_j}{s^a_j}\dfrac{i\omega}{s^a_j+i\omega}
+    A_a\left(\omega\right)
+    =1-\sum\dfrac{m^a_j}{s^a_j}\dfrac{i\omega}{s^a_j+i\omega}
     =1-\sum\dfrac{m^a_j}{s^a_j}+\sum\dfrac{m^a_j}{s^a_j+i\omega},
 \end{gather}
 so that \eqsref{eq:forced_freq} reads $\left(\mb{K}-\omega^2A_a\mb{M}\right)\mb{U}=A_a\mb{P}$.
 Multiplying by $A_a^{-1}$ gives
-\begin{gather}
+\begin{gather}\label{eq:forced_normalized}
     \left(A_a^{-1}\mb{K}-\omega^2\mb{M}\right)\mb{U}=\mb{P}.
 \end{gather}
-Introduce the reciprocal-expansion coefficients $(\mu_j,\sigma_j)$ of the set $(-m^a_j/s^a_j,s^a_j)$, that is,
+Apply the reciprocal expansion \eqsref{eq:rate_eqv} to the velocity-equivalent parameter set $(-m^a_j/s^a_j,\,s^a_j)$:
 \begin{gather}\label{eq:forced_recip}
     A_a^{-1}
     =\dfrac{1}{1+\sum\dfrac{-m^a_j}{s^a_j}\dfrac{i\omega}{s^a_j+i\omega}}
-    =1+\sum\dfrac{\mu_ji\omega}{\sigma_j+i\omega}.
+    =1+\sum\dfrac{m'_ji\omega}{s'_j+i\omega},
 \end{gather}
-Then the frequency-domain equation becomes
+where $(m'_j,s'_j)$ are the resulting reciprocal-expansion coefficients.
+Then \eqsref{eq:forced_normalized} becomes
 \begin{gather}
-    \left(\left(1+\sum\dfrac{\mu_ji\omega}{\sigma_j+i\omega}\right)\mb{K}-\omega^2\mb{M}\right)\mb{U}=\mb{P}.
+    \left(\left(1+\sum\dfrac{m'_ji\omega}{s'_j+i\omega}\right)\mb{K}-\omega^2\mb{M}\right)\mb{U}=\mb{P}.
 \end{gather}
-This corresponds to the corrected displacement-driven system \eqsref{eq:u_right} under forced vibration,
-\begin{gather}
+This matches the corrected displacement-driven system \eqsref{eq:u_right} under forced vibration,
+\begin{gather}\label{eq:u_right_forced}
     \left\{\begin{array}{l}
-        \mb{M}\ba+\left(1-\sum\dfrac{m^u_j}{s^u_j}\right)\mb{K}\bu+\sum\bbf_j=\mb{p}, \\
+        \mb{M}\ba+\left(1-\sum\dfrac{m^u_j}{s^u_j}\right)\mb{K}\bu+\sum\bbf_j=\bp, \\
         \dot{\bbf}_j=-s^u_j\bbf_j+m^u_j\mb{K}\bu,
     \end{array}\right.
 \end{gather}
-provided the physical UDD parameters are related to the reciprocal coefficients by
-\begin{gather}
-    m^u_j=-\sigma_j\mu_j,\qquad s^u_j=\sigma_j,
+provided the physical displacement-driven parameters are related to the reciprocal coefficients by
+\begin{gather}\label{eq:forced_map}
+    m^u_j=-s'_jm'_j,\qquad s^u_j=s'_j,
     \qquad\text{equivalently}\qquad
-    \mu_j=-\dfrac{m^u_j}{s^u_j},\qquad \sigma_j=s^u_j.
+    m'_j=-\dfrac{m^u_j}{s^u_j},\qquad s'_j=s^u_j.
 \end{gather}
-Indeed, under this mapping, $1-\sum(m^u_j/s^u_j)i\omega/(s^u_j+i\omega)=1+\sum\mu_ji\omega/(\sigma_j+i\omega)$, matching \eqsref{eq:forced_recip}.
+Indeed, under this mapping, $1-\sum(m^u_j/s^u_j)i\omega/(s^u_j+i\omega)=1+\sum m'_ji\omega/(s'_j+i\omega)$, matching \eqsref{eq:forced_recip}.
+
 \subsection{Remarks}
-Because the trivial initial condition $\bbf_j\left(0\right)=\mb{0}$ is assumed, the relation discussed by \citet{Chang2024} can be used to express the (core of the) proposed formulations equivalently as
-\begin{gather}
-    \br+\sum{}g_j*\by_j=\mb{p}
-\end{gather}
-where $g_j*\by_j$ denotes the convolution of the kernel $g_j$ and the field $\by_j$; that is,
+Because the trivial initial condition $\bbf_j\left(0\right)=\mb{0}$ is assumed, the relation discussed by \citet{Chang2024} allows the core of the proposed formulations to be expressed equivalently in convolution form:
 \begin{gather}\label{eq:conv}
+    \mb{M}\ba+\mb{K}\bu+\sum_j\left(g_j*\by_j\right)=\bp,
+    \qquad
     \left(g_j*\by_j\right)\left(t\right)=\int_0^tg_j\left(t-\tau\right)\by_j\left(\tau\right)\md{\tau},
 \end{gather}
-with $g_j=g_j\left(t\right)=m_j\exp\left(-s_jt\right)$ and $\by_j$ taking one of the forms discussed above.
-Note that additional modifications for consistency are not included in the above expression.
-This type of equivalence provides an alternative perspective to understand various damping formulations.
-The damping characteristics, parametrised by $s_j$ and $m_j$, may be interpreted as modifications to the kernel functions $g_j$, enabling the desired damping response to be realised through kernel design.
+with $g_j\left(t\right)=m_j\exp\left(-s_jt\right)$ and $\by_j$ taking one of the force-like forms listed above.
+Corrections required for static consistency are not included in \eqsref{eq:conv}.
+This equivalence provides an alternative perspective on the various damping formulations: the damping characteristics parametrised by $s_j$ and $m_j$ may be interpreted as modifications of the kernel functions $g_j$, enabling a desired damping response to be realised through kernel design.
 
-\subsection{Nonlinear variants}\label{sec:nonlinear_variants}
-Among the formulations above, three practical variants are written below in the general, possibly nonlinear, setting.
-In the linear elastic limit with constant $\mb{K}$ and $\mb{M}$ and in the absence of other damping mechanisms, they are equivalent to one another and yield identical energy dissipation characteristics provided that the parameters $s_j$ and $m_j$ are properly adjusted.
-In a nonlinear or path-dependent response, the substitutions $\br_{\bu}=\mb{K}\bu$, $\dot{\br}_{\bu}=\mb{K}\bv$, and $\br_{\ba}=\mb{M}\ba$ no longer hold with constant matrices, so the parameter mappings no longer guarantee equivalence; the three forms should then be regarded as distinct nonlinear extensions and assessed separately.
-The nonlinearity enters through the general resistance $\br(\bu,\bv,\ba)$ and, for the stiffness- or mass-weighted forms, through the corresponding driving field; see \eqsref{eq:eqv_sys} and the discussion in \secref{sec:impl}.
-\paragraph{UDD --- Displacement Dependent}
-In the linear limit, this formulation requires scaling of the tangent stiffness matrix $\mb{K}$.
-From an implementation perspective, this operation might be mitigated by applying the reciprocal of the scaling factor to the rest components in the equation, namely matrices that already require scaling or vectors that are inexpensive to compute.
-Its computational cost is lower than that of \eqsref{eq:v_final}, while remaining comparable to that of \eqsref{eq:a_final}, being potentially slightly higher or lower depending on the implementation details and configuration.
+\subsection{Practical Linear Formulations}\label{sec:practical}
+Among the formulations above, three practical linear variants are summarized below.
+In the linear constant-matrix setting, and in the absence of other damping mechanisms, they are equivalent to one another provided that the parameters are transformed according to \eqsref{eq:u_v_map}, \eqsref{eq:rate_eqv} and \eqsref{eq:forced_map}.
+In each boxed system, $(m_j,s_j)$ denote the parameters of that formulation; superscripts are used only when comparing formulations.
+
+\paragraph{UDD --- Displacement Driven}
+In this formulation the tangent stiffness matrix $\mb{K}$ is scaled by the scalar factor $1-\sum m_j/s_j$.
+From an implementation perspective, this scaling can be avoided by applying the reciprocal of the factor to the remaining terms of the equation, as discussed in \secref{sec:impl}.
+Its computational cost is lower than that of \eqsref{eq:v_final}, while remaining comparable to that of \eqsref{eq:a_final}.
 \begin{gather}\label{eq:u_final}
 \boxed{
     \left\{\begin{array}{l}
-        \br_{\ba}+\br_{\bv}+\left(1-\sum\dfrac{m_j}{s_j}\right)\br_{\bu}+\sum\bbf_j=\mb{p}, \\
-        \dot{\bbf}_j=-s_j\bbf_j+m_j\br_{\bu}.
+        \mb{M}\ba+\left(1-\sum\dfrac{m_j}{s_j}\right)\mb{K}\bu+\sum\bbf_j=\bp, \\
+        \dot{\bbf}_j=-s_j\bbf_j+m_j\mb{K}\bu.
     \end{array}\right.
 }
 \end{gather}
-\paragraph{UDV --- Velocity Dependent}
-In the linear limit, this formulation also requires scaling of the tangent stiffness matrix $\mb{K}$.
-In addition, the non-standard quantity $\mb{K}\bv$ (or, in the general form, $\dot{\br}_{\bu}$) must be computed, assembled, and stored as an additional history variable, resulting in the highest computational cost among the three formulations although its analytical form is the most concise one.
+\paragraph{UDV --- Velocity Driven}
+This formulation also scales the stiffness matrix and, in addition, requires the stiffness-weighted velocity $\mb{K}\bv$ to be computed, assembled and stored as an additional history-variable driver.
+It therefore has the highest computational cost among the three practical forms although its analytical expression is the most concise.
 \begin{gather}\label{eq:v_final}
 \boxed{
     \left\{\begin{array}{l}
-        \br_{\ba}+\br_{\bv}+\br_{\bu}+\sum\bbf_j=\mb{p}, \\
-        \dot{\bbf}_j=-s_j\bbf_j+m_j\dot{\br}_{\bu}.
+        \mb{M}\ba+\mb{K}\bu+\sum\bbf_j=\bp, \\
+        \dot{\bbf}_j=-s_j\bbf_j+m_j\mb{K}\bv.
     \end{array}\right.
 }
 \end{gather}
-\paragraph{UDA --- Acceleration Dependent}
-In the linear limit, this formulation requires scaling of the mass matrix $\mb{M}$.
-Since $\mb{M}$ is typically sparser than $\mb{K}$ and must be scaled regardless in displacement based dynamic analyses, the additional computational cost is negligible.
-This formulation tracks two internal fields $\bbf_j$ and $\bq_j$ instead of one in the other two formulations.
+\paragraph{UDA --- Acceleration Driven}
+This formulation scales the mass matrix $\mb{M}$.
+Since $\mb{M}$ is typically sparser than $\mb{K}$ and is already scaled in displacement-based dynamic analyses, the additional computational cost is small.
+Under forced vibration it tracks two internal fields, $\bbf_j$ and the load filters $\bq_j$, instead of one field in the other two formulations.
 \begin{gather}\label{eq:a_final}
 \boxed{
     \left\{\begin{array}{l}
-        \left(1-\sum\dfrac{m_j}{s_j}\right)\br_{\ba}+\br_{\bv}+\br_{\bu}+\sum\bbf_j=\left(1-\sum\dfrac{m_j}{s_j}\right)\mb{p}+\sum\bq_j, \\
-        \dot{\bbf}_j=-s_j\bbf_j+m_j\br_{\ba},                                                                                      \\
+        \left(1-\sum\dfrac{m_j}{s_j}\right)\mb{M}\ba+\mb{K}\bu+\sum\bbf_j=\left(1-\sum\dfrac{m_j}{s_j}\right)\bp+\sum\bq_j, \\
+        \dot{\bbf}_j=-s_j\bbf_j+m_j\mb{M}\ba,                                                                                      \\
         \dot{\bq}_j=-s_j\bq_j+m_j\bp.
     \end{array}\right.
 }

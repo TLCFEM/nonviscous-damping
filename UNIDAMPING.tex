@@ -70,12 +70,13 @@
 \linenumbers
 \begin{abstract}
 \begin{linenumbers}
-This paper develops a general framework for nonviscous damping in dynamic systems by introducing additive energy-dissipating forces governed by first-order differential equations.
-Several choices of the driving field are examined, including displacement-, velocity-, and acceleration-dependent forms associated with stiffness and mass contributions.
-For each formulation, the frequency-domain response is derived to identify the corresponding storage and loss stiffnesses, admissible complex conjugate parameter pairs, stability and dissipation requirements, and asymptotic behaviour.
-The analysis shows that some direct formulations must be augmented by algebraic correction terms to recover the correct static stiffness, while reciprocal formulations can be converted into each other through transformed damping parameters.
+This paper develops a unified framework for linear nonviscous damping in dynamic systems by introducing additive energy-dissipating forces governed by first-order differential equations.
+Several choices of the driving field are examined, including stiffness-weighted displacement and velocity fields and mass-weighted acceleration and rate fields.
+For each formulation, the frequency-domain response is derived to identify the corresponding storage and loss stiffnesses, stability and dissipation conditions for real and complex-conjugate parameter pairs, and low- and high-frequency asymptotic behaviour.
+The analysis shows that the direct displacement- and acceleration-driven forms must be augmented by algebraic correction terms to recover the correct static stiffness, while reciprocal formulations can be converted into each other through transformed damping parameters.
+For forced vibration, the acceleration-driven form is equipped with internal load filters so that it reproduces the displacement-driven response.
 A trapezoidal update of the damping history variables is then embedded into a standard direct integration workflow, yielding a modified residual and a consistent tangent effective stiffness without increasing the size of the original system.
-Linear elastic numerical examples involving single- and two-degree-of-freedom oscillators, broadband damping approximations, and a large finite element model verify the equivalence of selected formulations, demonstrate second-order convergence against independent reference solutions, and illustrate the computational advantages and practical limitations of the proposed alternatives.
+Linear numerical examples involving single- and two-degree-of-freedom oscillators, broadband damping approximations, and a large finite element model verify the equivalence of selected formulations, demonstrate second-order convergence against independent reference solutions, and illustrate the computational advantages and practical limitations of the proposed alternatives.
 \end{linenumbers}
 \end{abstract}
 \begin{keyword}
@@ -83,7 +84,7 @@ nonviscous damping\sep
 direct time integration\sep
 internal variable formulation\sep
 frequency-domain analysis\sep
-nonlinear dynamics
+linear dynamics
 \end{keyword}
 \begin{frontmatter}
 \title{Some Alternative Forms of Nonviscous Damping}

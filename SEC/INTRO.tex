@@ -1,48 +1,45 @@
 Numerical models of structures commonly require a damping model to represent sources of energy dissipation that are not modelled explicitly \citep{PEER-ATC:2010:Modeling, Deierlein:et:al:2010:NLStructAnalysis}.
-Major energy dissipation associated with material hysteresis, inelastic structural response, and supplemental damping devices can often be represented directly, 
-while additional dissipation may arise from mechanisms that are difficult to identify or quantify individually. 
-These may include interaction between structural and non-structural components, friction and contact, components idealised as elastic, and other unmodelled structural and foundation effects. 
+Major energy dissipation associated with material hysteresis, inelastic structural response and supplemental damping devices can often be represented directly, while additional dissipation may arise from mechanisms that are difficult to identify or quantify individually.
+These may include interaction between structural and non-structural components, friction and contact, components idealised as elastic, and other unmodelled structural and foundation effects.
 A damping model is therefore commonly introduced to represent the combined effect of these unmodelled or inherent sources of energy dissipation.
 
-The representation of such energy dissipation is not unique. 
-In practical finite element analysis, viscous damping models have traditionally been widely used because of their mathematical simplicity and efficiency with standard time integration procedures. 
-The Rayleigh damping model \citep{Rayleigh:1896:Sound} is perhaps the most common example, but its frequency dependence and tendency to generate spurious damping forces in nonlinear analysis are well known to require careful treatment \citep{Chrisp:80:Damping, Shing:Mahin:87:SpuriousDamping, Leger:Dussault:92:Dissipation, Bernal:94:Damping, Carr:97:Damping, Hall:06:RayleighProblems, Carr:07:RUAUMOKO, Charney:08:UnintendedRayleigh, Jehel:et:al:14:RayleighInitialTangent, Chopra:McKenna:16:Damping, Luco:Lanzi:19:SpuriousForce}.
+The representation of such energy dissipation is not unique.
+In practical finite element analysis, viscous damping models have traditionally been widely used because of their mathematical simplicity and efficiency with standard time integration procedures.
+The Rayleigh damping model \citep{Rayleigh:1896:Sound} is perhaps the most common example, but its frequency dependence and its spatial distribution require careful treatment \citep{Chrisp:80:Damping, Shing:Mahin:87:SpuriousDamping, Leger:Dussault:92:Dissipation, Bernal:94:Damping, Carr:97:Damping, Hall:06:RayleighProblems, Carr:07:RUAUMOKO, Charney:08:UnintendedRayleigh, Jehel:et:al:14:RayleighInitialTangent, Chopra:McKenna:16:Damping, Luco:Lanzi:19:SpuriousForce}.
 Alternative viscous models, including generalized proportional damping \citep{Adhikari:06:GenPropDamp} and elemental damping formulations \citep{Puthanpurayil:et:al:16:ElementalDamping}, and models tailored to softening response \citep{Lee:22:SofteningResponse}, have been developed to provide greater control over the spatial and frequency distribution of damping; however, they remain viscous in the sense that the dissipative force is instantaneously proportional to velocity.
 
-Nonviscous damping provides another route for representing unmodelled energy dissipation. 
+Nonviscous damping provides another route for representing unmodelled energy dissipation.
 In a nonviscous model, the dissipative force depends on the history of the response and may be expressed through hereditary relations, convolution integrals \citep{WOODHOUSE:98:LinearDamping, Adhikari:Wagner:04:Convolution, ADHIKARI:07:Damping, Adhikari:13:DampingBook1, Adhikari:14:Dampingbook2, Puthanpurayil:et:al:14:Convolution, Shen:et:al:21:TimeIntegrationMethod}, or equivalent internal-variable formulations \citep{Chang2024}.
 When suitable kernel functions are adopted, the hereditary terms can also be represented by first-order internal variables, allowing the models to be incorporated efficiently into time-domain dynamic analysis \citep{Adhikari:Wagner:04:Convolution, Puthanpurayil:et:al:14:Convolution, Chang2024}.
-Such formulations have been applied in nonlinear dynamic analysis in elemental and nonlocal forms \citep{Puthanpurayil:et:al:16:ElementalDamping, Puthanpurayil:et:al:18:NonlocalDamping}.
 
 \citet{Huang2019} proposed a nonviscous damping formulation based on filtering the material constitutive forces and showed that an approximately uniform loss factor could be obtained over a prescribed frequency range.
-This formulation, referred to by them as the uniform damping model, provides an attractive means of introducing rate-independent dissipation into nonlinear finite element analysis.
-More recent work has also considered efficient numerical implementations of this class of models using exponential kernels or first-order internal variables \citep{Chang2024}.
+This formulation, referred to by them as the uniform damping model, provides an attractive means of introducing rate-independent dissipation in finite element analysis.
+More recent work has considered efficient numerical implementations of this class of models using exponential kernels or first-order internal variables \citep{Chang2024}.
 
-The formulation proposed by \citet{Huang2019}, however, represents only one possible mathematical construction for achieving the prescribed loss-factor distribution.
-A specified damping or loss-factor distribution defines the desired dissipative behaviour, but does not necessarily determine a unique mathematical representation of that behaviour. 
+The formulation proposed by \citet{Huang2019}, however, represents only one possible mathematical construction for achieving a prescribed loss-factor distribution.
+A specified damping or loss-factor distribution defines the desired dissipative behaviour, but it does not necessarily determine a unique mathematical representation of that behaviour.
 This raises a more fundamental question: how broad is the family of nonviscous formulations capable of reproducing the same loss-factor characteristics, and what additional properties distinguish formulations that are equivalent in their dissipative response?
 
 This distinction is important because formulations that produce the same or similar loss-factor distributions may nevertheless differ in other respects.
-In particular, they may exhibit different storage stiffnesses, static limits, high- and low-frequency asymptotic behaviour, stability properties, and numerical implementation characteristics. 
-Some formulations may also require correction terms to recover the appropriate static stiffness, while others may admit reciprocal or alternative representations that are mathematically equivalent but computationally different. 
+In particular, they may exhibit different storage stiffnesses, static limits, high- and low-frequency asymptotic behaviour, stability properties and numerical implementation characteristics.
+Some formulations may also require correction terms to recover the appropriate static stiffness, while others may admit reciprocal or alternative representations that are mathematically equivalent but computationally different.
 Identifying these relationships helps to separate the essential dissipative behaviour from the particular mathematical form used to realise it.
 
-This paper develops a unified framework for constructing and analysing several alternative nonviscous damping formulations. 
-Additive energy-dissipating forces governed by first-order differential equations are introduced, with different choices of the driving field, including displacement-, velocity-, and acceleration-dependent forms associated with stiffness and mass contributions. 
-The resulting formulations are examined in the frequency domain to determine their storage and loss stiffnesses, admissible pairs of complex parameters, stability requirements, asymptotic behaviour, and relationships with one another.
+This paper develops a unified framework for constructing and analysing several alternative linear nonviscous damping formulations.
+Additive energy-dissipating forces governed by first-order differential equations are introduced, with different choices of the force-like driving field, including stiffness-weighted displacement and velocity fields and mass-weighted acceleration and rate fields.
+The resulting formulations are examined in the frequency domain to determine their storage and loss stiffnesses, stability and dissipation requirements, asymptotic behaviour and relationships with one another.
+Attention is restricted to linear systems with constant mass and stiffness matrices because the parameter transformations and equivalences established below rely on this assumption.
 
 The present work builds directly on the internal-variable formulation of \citet{Chang2024}.
-In particular, the extension to complex conjugate parameter pairs and the idea of weighting the driving field by the stiffness or mass matrix were introduced in that work, and the trapezoidal update of the internal variables and the residual/tangent structure in \S\ref{sec:impl} follow the general algorithm presented there.
-These ingredients are summarized here for completeness and to make the presentation self-contained, with detailed attribution given in the relevant sections.
+In particular, the extension to complex conjugate parameter pairs and the idea of weighting the driving field by the stiffness or mass matrix were introduced in that work, and the trapezoidal update of the internal variables and the residual/tangent structure in \secref{sec:impl} follow the general algorithm presented there.
+These ingredients are summarized here for completeness and to make the presentation self-contained.
 Relative to \citet{Chang2024}, the contributions of this paper are:
 \begin{enumerate}
-\item a systematic classification of stiffness- and mass-weighted driving fields, including displacement, velocity and acceleration driving fields;
-\item the derivation of algebraic correction terms \(\bh_j\) that restore the correct static stiffness for the displacement- and acceleration-driven forms that otherwise fail the quasi-static limit;
-\item the mapping between reciprocal formulations and the corresponding filtering of the external load under forced vibration, which extends the free-vibration equivalence;
-\item a clear distinction between linear equivalence and nonlinear extension, where the three practical variants are written using general nonlinear restoring forces but are not assumed to remain equivalent; and
+\item a systematic classification of the linear stiffness- and mass-weighted driving fields, including displacement-, velocity-, acceleration- and rate-driven forms;
+\item the derivation of algebraic correction terms $\bh_j$ that restore the correct static stiffness for the displacement- and acceleration-driven forms that otherwise fail the quasi-static limit;
+\item the mapping between reciprocal formulations and the corresponding filtering of the external load under forced vibration, which extends the free-vibration equivalence; and
 \item additional verification, including an independent multi-degree-of-freedom reference solution and a more complete description of the large-scale performance study.
 \end{enumerate}
 
-Particular attention is given to reciprocal formulations and to the correction terms required to preserve the appropriate static stiffness. 
-These observations lead to practical formulations that retain the size of the original dynamic system and can be incorporated into standard direct integration procedures through a modified residual and consistent tangent effective stiffness. 
+These observations lead to practical linear formulations that retain the size of the original dynamic system and can be incorporated into standard direct integration procedures through a modified residual and consistent tangent effective stiffness.
 Numerical examples are then used to verify the theoretical results, demonstrate equivalence among selected formulations, assess the accuracy of the time-discrete update against independent reference solutions, and examine computational performance in a large finite element model.

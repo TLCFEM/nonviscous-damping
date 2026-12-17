@@ -1,6 +1,6 @@
 \section{Numerical Examples}
 \subsection{A SDOF System}
-We consider an SDOF system with natural frequency $\omega_n$ and damping parameters $m$ and $s$, following \eqsref{eq:u_final}.
+We consider an SDOF system with natural frequency $\omega_n$ and single-term damping parameters $m$ and $s$, following \eqsref{eq:u_final}; the subscript $j$ is omitted because only one term is used.
 The system undergoes free vibration with initial conditions $u(0)=1$ and $\dot{u}(0)=0$.
 \begin{gather}
     \left\{\begin{array}{l}
@@ -28,8 +28,7 @@ It is clear that second-order convergence of the Newmark method used here is ret
     \caption{Time-domain absolute displacement error for the UDD free-vibration SDOF test at the time steps shown in \figref{fig:sdof}}\label{fig:sdof_error}
 \end{figure}
 
-One can further validate that this example can be equivalently expressed in the form of \eqsref{eq:a_right}, with $m=25/18$ and $s=25/3$.
-To maintain brevity, these results are omitted since they are identical to those already presented.
+The same problem can equivalently be expressed using the corrected acceleration-driven form \eqsref{eq:a_right} with parameters $m=25/18$ and $s=25/3$; these results are omitted because they are identical to those already presented.
 \subsection{Forced Vibration}
 The same SDOF system is analysed under a harmonic external load $p\left(t\right)=\sin\left(2\pi{}t\right)$ with trivial initial conditions.
 \figref{fig:sdof_forced_udd} and \figref{fig:sdof_forced_uda} show the displacement history and error convergence for formulations \eqsref{eq:u_final} and \eqsref{eq:a_final}, respectively.
@@ -56,7 +55,7 @@ Comparing the absolute error histories in \figref{fig:sdof_error_forced_udd} and
     \includegraphics{PIC/UDA.SDOF.ERROR.FORCED.pdf}
     \caption{Time-domain absolute displacement error for the forced-vibration UDA test}\label{fig:sdof_error_forced_uda}
 \end{figure}
-\subsection{Multi-Degree-of-Freedom Verification}
+\subsection{Multi-Degree-of-Freedom Verification}\label{sec:mdof}
 To verify the formulation beyond the scalar oscillator and frequency-domain identities, a two-degree-of-freedom system is considered with
 \begin{gather}
     \mb{M}=\begin{bmatrix}1&0\\0&1\end{bmatrix},\qquad
@@ -89,18 +88,18 @@ Both formulations reproduce the reference solution with second-order convergence
     \end{tabular}
 \end{table}
 \subsection{Equivalence and Damping Characteristics}\label{sec:ex_equivalence}
-Although these formulations have been proven mathematically equivalent, their damping characteristics are further examined through a numerical example using the following parameters that satisfy \eqsref{eq:rate_eqv}.
+The damping characteristics of the reciprocal velocity- and rate-driven formulations are examined through a numerical example using parameter sets that satisfy \eqsref{eq:rate_eqv}.
 Throughout this section, the \emph{specific damping factor} is defined as the loss stiffness normalized by the static stiffness,
 \begin{gather}
     \eta\left(\omega\right)=\frac{\mb{K}''\left(\omega\right)}{\mb{K}},
 \end{gather}
-which for the stiffness-weighted velocity-driven formulation of \secref{sec:v_dep_k} equals $\sum_j s_jm_j\omega/\left(s_j^2+\omega^2\right)$.
+which for the stiffness-weighted velocity-driven formulation of \secref{sec:v_dep_k} equals $\sum_j s_jm_j\omega/\left(s_j^2+\omega^2\right)$, where $\eta$ is dimensionless.
 Here $\eta$ normalizes the loss stiffness by the static stiffness and therefore differs from the conventional loss factor $\mb{K}''/\mb{K}'$ by the factor $\mb{K}'/\mb{K}$.
 For lightly damped systems whose storage stiffness remains close to the static stiffness, $\eta$ is approximately twice the equivalent viscous damping ratio; in the broadband approximations considered below, however, $\mb{K}'$ can increase significantly, so $\eta$ and the conventional loss factor should not be conflated.
 The parameter sets in \tabref{tab:constant_five} and \tabref{tab:constant_six} were obtained by fitting this rational loss expression to a constant target value over the stated frequency interval on a logarithmically spaced frequency grid.
 For fixed poles $s_j$, the coefficients $m_j$ enter linearly and are determined by linear least squares; the poles are then adjusted by nonlinear least squares subject to $\Re(s_j)>0$.
 The unprimed positive parameters $(m_j,s_j)$ are the velocity-driven parameters of \secref{sec:v_dep_k}.
-No separate fit is performed for the primed parameters, which are obtained directly as the reciprocal-expansion coefficients of the unprimed parameters through \eqsref{eq:rate_eqv}; the transformation in Appendix~\ref{app:map} is the equivalent UDD-to-UDA parameter mapping rather than a routine that returns the reciprocal coefficients themselves.
+No separate fit is performed for the primed parameters, which are obtained directly as the reciprocal-expansion coefficients of the unprimed parameters through \eqsref{eq:rate_eqv}; Appendix~\ref{app:map} instead maps directly between the physical UDD and UDA parameters and is not the routine that returns the reciprocal coefficients themselves.
 The primed negative pairs $(m'_j,s'_j)$ can be used directly as the parameters of \secref{sec:v_dep_m}, while the corresponding acceleration-driven parameters in \eqsref{eq:a_final} are $m^a_j=-s'_jm'_j$ and $s^a_j=s'_j$.
 The quoted values are rounded to four significant digits.
 \begin{table}[htb]
@@ -197,7 +196,7 @@ The system is additionally analysed under static loading to establish a baseline
 Relative to the static case, dynamic analyses primarily incur additional computational cost due to the assembly of the damping and mass matrices, as well as the corresponding effective stiffness matrix.
 This is reflected in the undamped case solved using the Newmark integration scheme.
 
-For the damped analyses, the eight pairs listed in \tabref{tab:constant_five} are transformed to the physical parameters of each formulation: $m^u_j=-s_jm_j$, $s^u_j=s_j$ for UDD, and $m^a_j=-s'_jm'_j$, $s^a_j=s'_j$ for UDA.
+For the damped analyses, the eight pairs listed in \tabref{tab:constant_five} are transformed to the physical parameters of each formulation: $m^u_j=-s_jm_j$, $s^u_j=s_j$ for the UDD form, and $m^a_j=-s'_jm'_j$, $s^a_j=s'_j$ for the UDA form.
 The label `UDD' corresponds to the formulation in \eqsref{eq:u_final}.
 In the numerical implementation, the entire system $\bhat{K}\delta\bu=\bz-\bhat{r}$ is rescaled such that the tangent stiffness matrix $\mb{K}$ remains unscaled, thereby achieving optimal computational performance.
 As shown in \figref{fig:performance}, its computational cost is virtually identical to that of the undamped case, as expected, since the additional overhead mainly stems from the computation of the internal forces $\bbf_j$, which is computationally inexpensive.

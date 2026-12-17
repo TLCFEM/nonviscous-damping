@@ -1,22 +1,22 @@
 \section{Numerical Implementation}\label{sec:impl}
-\subsection{The General System}
-The time-discretization and residual/tangent formulation summarized in this section follows the general internal-variable algorithm of \citet{Chang2024} and is included here for completeness, specialized to the driving fields and static correction terms considered in this paper.
-The new elements relative to \citet{Chang2024} are the algebraic correction terms $\bh_j$, the explicit treatment of the stiffness- and mass-weighted driving fields and their reciprocal mappings, and the filtering of the external load in the acceleration-driven formulation.
-In the general, possibly nonlinear, context, the governing system is
+\subsection{Time-Discretized Linear System}
+The time-discretization and residual/tangent formulation summarized in this section follows the internal-variable algorithm of \citet{Chang2024} and is included here for completeness, specialized to the linear driving fields and static correction terms considered in this paper.
+The elements specific to the present study are the algebraic correction terms $\bh_j$, the explicit treatment of stiffness- and mass-weighted driving fields together with their reciprocal mappings, and the filtering of the external load in the acceleration-driven formulation.
+In the linear setting, the governing system is
 \begin{gather}\label{eq:eqv_sys}
     \left\{
     \begin{array}{l}
         \dot{\bbf}_j=-s_j\bbf_j+m_j\by_j, \\
-        \br\left(\bu,\bv,\ba\right)+\sum\bbf_j+\sum\bh_j=\mb{z}.
+        \mb{M}\ba+\mb{C}\bv+\mb{K}\bu+\sum\bbf_j+\sum\bh_j=\mb{z}.
     \end{array}\right.
 \end{gather}
-Here the nonlinearity enters through the resistance $\br\left(\bu,\bv,\ba\right)$ --- which may include path-dependent material or structural behaviour such as plasticity, damage, contact, or geometric nonlinearity --- and, for formulations driven by the restoring or inertial force, through the corresponding driving field.
-The internal variables $\bbf_j$ simply filter $\by_j$ and do not require $\br$ to be linear.
-The driving field is chosen as $\by_j\in\left\{\bu,\bv,\ba,\br_{\bu},\br_{\ba},\dot{\br}_{\bu}\right\}$ (or an element- or material-level counterpart), with $\bh_j=\mb{0}$ for the uncorrected velocity-driven form and $\bh_j=-\dfrac{m_j}{s_j}\by_j$ for the corrected displacement- and acceleration-driven forms.
-Because the external load $\bp$ may be augmented as in \eqsref{eq:a_final}, $\mb{z}$ is used here instead.
-In the linear elastic limit with constant $\mb{K}$ and $\mb{M}$, one has $\br_{\bu}=\mb{K}\bu$, $\br_{\ba}=\mb{M}\ba$, and $\dot{\br}_{\bu}=\mb{K}\bv$, and \eqsref{eq:eqv_sys} reduces to the linear systems derived in \secref{sec:nonlinear_variants}.
+Here $\mb{C}$ is the conventional viscous damping matrix, which is zero in the frequency-domain derivations of \secref{sec:formulation} and retained here for structural generality.
+The driving field is chosen as $\by_j\in\left\{\mb{K}\bu,\mb{K}\bv,\mb{M}\ba\right\}$ for the practical formulations of \secref{sec:practical}, with $\bh_j=\mb{0}$ for the uncorrected velocity-driven form and $\bh_j=-\dfrac{m_j}{s_j}\by_j$ for the corrected displacement- and acceleration-driven forms.
+For the acceleration-driven form \eqsref{eq:a_final}, the right-hand side is augmented as $\mb{z}=\left(1-\sum m_j/s_j\right)\bp+\sum\bq_j$; for the other practical forms, $\mb{z}=\bp$.
+Because all fields in \eqsref{eq:eqv_sys} are linear and $\mb{M}$, $\mb{C}$ and $\mb{K}$ are constant, the residual and effective stiffness below are exact linearizations.
+
 \subsubsection{Effective Stiffness}
-The first expression is a first-order ODE for $\bbf_j$ that can be integrated with the implicit trapezoidal rule, which is second-order accurate and A-stable,
+The first expression of \eqsref{eq:eqv_sys} is a first-order ODE for $\bbf_j$ that can be integrated with the implicit trapezoidal rule, which is second-order accurate and A-stable,
 \begin{gather}
     \bbf_{j,n+1}=\bbf_{j,n}+\dfrac{\Delta{}t}{2}\left(\dot{\bbf}_{j,n}+\dot{\bbf}_{j,n+1}\right).
 \end{gather}
@@ -28,21 +28,25 @@ which can be rearranged to obtain
 \begin{gather}\label{eq:discretised_c}
     \bbf_{j,n+1}=\dfrac{2-s_j\Delta{}t}{2+s_j\Delta{}t}\bbf_{j,n}+\dfrac{m_j\Delta{}t}{2+s_j\Delta{}t}\by_{j,n}+\dfrac{m_j\Delta{}t}{2+s_j\Delta{}t}\by_{j,n+1},
 \end{gather}
-in which subscripts $\left(\cdot\right)_n$ and $\left(\cdot\right)_{n+1}$ denote the corresponding quantity at $t_n$ and $t_{n+1}=t_n+\Delta{}t$.
-
-Assuming that the equation of motion (equilibrium) is satisfied at $t_{n+1}$, which is valid for a wide range of time integration methods (including the well-known Newmark method), the second expression is
-\begin{gather}\label{eq:residual}
-    \br_{n+1}+\sum\dfrac{2-s_j\Delta{}t}{2+s_j\Delta{}t}\bbf_{j,n}+\sum\dfrac{m_j\Delta{}t}{2+s_j\Delta{}t}\by_{j,n}+\sum\dfrac{m_j\Delta{}t}{2+s_j\Delta{}t}\by_{j,n+1}+\sum\bh_{j,n+1}=\mb{z}_{n+1}.
-\end{gather}
-Differentiation leads to the following revised effective stiffness $\bhat{K}_{n+1}$,
+where subscripts $\left(\cdot\right)_n$ and $\left(\cdot\right)_{n+1}$ denote the corresponding quantity at $t_n$ and $t_{n+1}=t_n+\Delta{}t$.
+Assuming that equilibrium is satisfied at $t_{n+1}$, which is valid for a wide range of time integration methods including the Newmark method, the second expression of \eqsref{eq:eqv_sys} becomes
+\begin{multline}\label{eq:residual}
+    \mb{M}\ba_{n+1}+\mb{C}\bv_{n+1}+\mb{K}\bu_{n+1}
+    +\sum\dfrac{2-s_j\Delta{}t}{2+s_j\Delta{}t}\bbf_{j,n} \\
+    +\sum\dfrac{m_j\Delta{}t}{2+s_j\Delta{}t}\by_{j,n}
+    +\sum\dfrac{m_j\Delta{}t}{2+s_j\Delta{}t}\by_{j,n+1}
+    +\sum\bh_{j,n+1}=\mb{z}_{n+1}.
+\end{multline}
+Differentiation leads to the revised effective stiffness $\bhat{K}_{n+1}$,
 \begin{gather}\label{eq:revised_k}
-    \bhat{K}_{n+1}=\bbar{K}_{n+1}+\sum\dfrac{m_j\Delta{}t}{2+s_j\Delta{}t}\ddfrac{\by_{j,n+1}}{\bu_{n+1}}+\sum\ddfrac{\bh_{j,n+1}}{\bu_{n+1}}.
+    \bhat{K}_{n+1}=\bbar{K}_{n+1}+\sum\dfrac{m_j\Delta{}t}{2+s_j\Delta{}t}\ddfrac{\by_{j,n+1}}{\bu_{n+1}}+\sum\ddfrac{\bh_{j,n+1}}{\bu_{n+1}},
 \end{gather}
 where the conventional effective stiffness $\bbar{K}_{n+1}$ is
 \begin{gather}\label{eq:effective_k}
-    \bbar{K}_{n+1}=\ddfrac{\br_{n+1}}{\bu_{n+1}}=\mb{K}_{n+1}+\mb{C}_{n+1}\ddfrac{\bv_{n+1}}{\bu_{n+1}}+\mb{M}_{n+1}\ddfrac{\ba_{n+1}}{\bu_{n+1}}.
+    \bbar{K}_{n+1}=\ddfrac{\left(\mb{M}\ba_{n+1}+\mb{C}\bv_{n+1}+\mb{K}\bu_{n+1}\right)}{\bu_{n+1}}
+    =\mb{K}+\mb{C}\ddfrac{\bv_{n+1}}{\bu_{n+1}}+\mb{M}\ddfrac{\ba_{n+1}}{\bu_{n+1}}.
 \end{gather}
-In this work, we have considered two options: the trivial case $\bh_j=\mb{0}$ that corresponds to \eqsref{eq:v_final} and the non-trivial case $\bh_j=-\dfrac{m_j}{s_j}\by_j$ that corresponds to \eqsref{eq:u_final} and \eqsref{eq:a_final}.
+Two options for $\bh_j$ are considered in this work: the trivial case $\bh_j=\mb{0}$, which corresponds to \eqsref{eq:v_final}, and the non-trivial case $\bh_j=-\dfrac{m_j}{s_j}\by_j$, which corresponds to \eqsref{eq:u_final} and \eqsref{eq:a_final}.
 For the latter,
 \begin{gather}
     \sum\ddfrac{\bh_{j,n+1}}{\bu_{n+1}}=-\sum\dfrac{m_j}{s_j}\ddfrac{\by_{j,n+1}}{\bu_{n+1}}
@@ -50,84 +54,80 @@ For the latter,
 can be combined with the second term in \eqsref{eq:revised_k}.
 
 It follows from \eqsref{eq:revised_k} that accounting for this energy-dissipating action requires adding only the matrix $\sum\dfrac{m_j\Delta{}t}{2+s_j\Delta{}t}\ddfrac{\by_{j,n+1}}{\bu_{n+1}}$, or $\sum\left(\dfrac{m_j\Delta{}t}{2+s_j\Delta{}t}-\dfrac{m_j}{s_j}\right)\ddfrac{\by_{j,n+1}}{\bu_{n+1}}$ if $\bh_j$ is present, to the original effective stiffness $\bbar{K}_{n+1}$.
-In certain cases, this additional matrix can be formed very efficiently.
-For example, if $\by_j\in\{\br_{\bu},\br_{\ba}\}$, then $\ddfrac{\by_{j,n+1}}{\bu_{n+1}}$ is simply the (possibly scaled) stiffness matrix $\mb{K}_{n+1}$ (or the mass matrix $\mb{M}_{n+1}$) that is already available in the original formulation.
-In other special cases, this matrix can be diagonal; for example, with $\by_j\in\{\bu,\bv,\ba\}$, $\ddfrac{\by_{j,n+1}}{\bu_{n+1}}=\alpha\mb{I}$ is a diagonal matrix with a possibly non-unit scalar $\alpha$.
-Adding such a diagonal matrix to $\bhat{K}_{n+1}$ is almost computationally trivial.
+Because $\mb{K}$ and $\mb{M}$ are constant, the derivative $\ddfrac{\by_{j,n+1}}{\bu_{n+1}}$ is simply a scalar multiple of $\mb{K}$ when $\by_j=\mb{K}\bu$ or $\by_j=\mb{K}\bv$, and a scalar multiple of $\mb{M}$ when $\by_j=\mb{M}\ba$.
+Consequently, the additional matrix can be formed efficiently from the stiffness or mass matrix already available in the conventional formulation.
+
 \subsubsection{Effective Load}
 For \eqsref{eq:u_final} and \eqsref{eq:v_final}, the effective load is simply
 \begin{gather}\label{eq:eff_load_simple}
     \bz_{n+1}=\bp_{n+1}.
 \end{gather}
-In \eqsref{eq:a_final}, applying the same trapezoidal rule, one obtains
+In \eqsref{eq:a_final}, applying the same trapezoidal rule to the load filters gives
 \begin{gather}
     \bq_{j,n+1}=\dfrac{2-s_j\Delta{}t}{2+s_j\Delta{}t}\bq_{j,n}+\dfrac{m_j\Delta{}t}{2+s_j\Delta{}t}\bp_n+\dfrac{m_j\Delta{}t}{2+s_j\Delta{}t}\bp_{n+1},
 \end{gather}
-thus
+and thus
 \begin{gather}\label{eq:eff_load}
     \begin{split}
         \bz_{n+1} & =\left(1-\sum\dfrac{m_j}{s_j}\right)\bp_{n+1}+\sum\bq_{j,n+1}                                                                                                                             \\
                   & =\sum\dfrac{2-s_j\Delta{}t}{2+s_j\Delta{}t}\bq_{j,n}+\sum\dfrac{m_j\Delta{}t}{2+s_j\Delta{}t}\bp_n+\left(1-\sum\dfrac{m_j}{s_j}+\sum\dfrac{m_j\Delta{}t}{2+s_j\Delta{}t}\right)\bp_{n+1}.
     \end{split}
 \end{gather}
-\subsubsection{A Reference Algorithm}
+
+\subsubsection{Reference Algorithm}
 \algoref{algo:general_algo} presents the corresponding iteration body, adapted from Algorithm~1 of \citet{Chang2024} to include the correction terms $\bh_j$ and the augmented load $\mb{z}$ used in \eqsref{eq:a_final}.
 The subscript $\left(\cdot\right)_{n+1}$ is dropped for brevity.
 Once convergence is achieved, $\bbf_{j,n}\leftarrow\bbf_j$ and $\bq_{j,n}\leftarrow\bq_j$ are committed.
-When $\bh_j$ is an algebraic function of $\by_j$, there is usually no need to store it separately.
+When $\bh_j$ is an algebraic function of $\by_j$, there is no need to store it separately.
 Even though $\bbf_j$ can be complex due to complex $s_j$ and $m_j$, as long as conjugate pairs of $s_j$ and $m_j$ are used, $\bbf=\sum\bbf_j$ and $\bq=\sum\bq_j$ are real-valued.
 The same applies to the scalars $\sum\dfrac{m_j\Delta{}t}{2+s_j\Delta{}t}$ and $\sum\dfrac{m_j}{s_j}$, and thus $\bhat{K}$ is real-valued.
 \begin{breakablealgorithm}
     \setstretch{2}
-    \caption{iteration body for solving dynamic systems with the present general damping formulations (adapted from \citealp{Chang2024})}\label{algo:general_algo}
+    \caption{Iteration body for solving linear dynamic systems with the present damping formulations (adapted from \citealp{Chang2024})}\label{algo:general_algo}
     \begin{algorithmic}
         \State \textbf{*Schema: Newmark + Trapezoidal}
-        \State \textbf{Input}: $\bbar{K}$, $\bu$, $\bv$, $\ba$, $\br$, $\bp$ (quantities obtained in the conventional manner as if there is no general damping); damping history/parameters $\bbf_{j,n}$, $\by_{j,n}$, $\bq_{j,n}$, $m_j$, $s_j$
+        \State \textbf{Input}: $\bbar{K}$, $\bu$, $\bv$, $\ba$, $\bp$ (quantities obtained in the conventional manner as if there is no nonviscous damping); damping history/parameters $\bbf_{j,n}$, $\by_{j,n}$, $\bq_{j,n}$, $m_j$, $s_j$
         \State \textbf{Output}: $\bu$
         \State \faMicrochip~compute energy-dissipating force $\bbf_{j}=\dfrac{2-s_j\Delta{}t}{2+s_j\Delta{}t}\bbf_{j,n}+\dfrac{m_j\Delta{}t}{2+s_j\Delta{}t}\by_{j,n}+\dfrac{m_j\Delta{}t}{2+s_j\Delta{}t}\by_{j}$\Comment{\eqsref{eq:discretised_c}}
         \State \faMicrochip~compute effective stiffness $\bhat{K}=\bbar{K}+\sum\dfrac{m_j\Delta{}t}{2+s_j\Delta{}t}\ddfrac{\by_{j}}{\bu}+\sum\ddfrac{\bh_j}{\bu}$\Comment{\eqsref{eq:revised_k}}
-        \State \faMicrochip~compute effective resistance $\bhat{r}=\br+\sum\bbf_j+\sum\bh_j$
+        \State \faMicrochip~compute effective resistance $\bhat{r}=\mb{M}\ba+\mb{C}\bv+\mb{K}\bu+\sum\bbf_j+\sum\bh_j$
         \State \faMicrochip~compute effective load $\bz$\Comment{\eqsref{eq:eff_load_simple} or \eqsref{eq:eff_load}}
         \State $\delta\bu=\bhat{K}^{-1}\left(\mb{z}-\bhat{r}\right)$
         \State update and return $\bu\leftarrow\bu+\delta\bu$
     \end{algorithmic}
 \end{breakablealgorithm}
+
 \subsection{Remarks}
-\tabref{tab:special} summarises a few special cases.
+\tabref{tab:special} summarizes the practical formulations and the reciprocal rate-driven form.
 \begin{table}[ht!]
     \centering\footnotesize\renewcommand{\arraystretch}{1.4}
-    \caption{Selected formulations}\label{tab:special}
+    \caption{Selected linear formulations}\label{tab:special}
     \begin{tabular}{lcccc l >{\raggedright\arraybackslash}p{4.2cm}}
         \toprule
         formulation                               &    $s_j$     &    $m_j$     &                    $\by_j$                    &       $\bh_j$       & cost                                                    & remarks                                                                     \\ \midrule
-        \secref{sec:kinematic}                    & $\mathbb{C}$ & $\mathbb{C}$ &                     $\bu$                     &    $-m_j/s_j\bu$    & \faStar\faStarHalf*\faStar[regular]\faStar[regular]     & unweighted, corrected; dissipative for real params.; check complex pairs \\
-        \secref{sec:kinematic}                    & $\mathbb{C}$ & $\mathbb{C}$ &                     $\bv$                     &      $\mb{0}$       & \faStar\faStarHalf*\faStar[regular]\faStar[regular]     & unweighted, uncorrected; dissipative for real params.                     \\
-        \secref{sec:kinematic}                    & $\mathbb{C}$ & $\mathbb{C}$ &                     $\ba$                     &    $-m_j/s_j\ba$    & \faStar\faStarHalf*\faStar[regular]\faStar[regular]     & unweighted, corrected; dissipative for real params.; check complex pairs \\ \midrule
-        real-parameter case                       & $\mathbb{R}$ & $\mathbb{R}$ &    $\dot{\br}_{\bu}$ (linear: $\mb{K}\bv$)    &      $\mb{0}$       & \faStar\faStar\faStar[regular]\faStar[regular]          & equivalent to \citet{Huang2019}                                              \\
-        \eqsref{eq:v_final}, \secref{sec:v_dep_k} & $\mathbb{C}$ & $\mathbb{C}$ &    $\dot{\br}_{\bu}$ (linear: $\mb{K}\bv$)    &      $\mb{0}$       & \faStar\faStar\faStarHalf*\faStar[regular]              & complex extension of \citet{Huang2019}                                      \\
-        \secref{sec:v_dep_m}                      & $\mathbb{C}$ & $\mathbb{C}$ & $\dot{\br}_{\ba}$ (linear: $\mb{M}\dot{\ba}$) &      $\mb{0}$       & \faStar\faStar\faStar\faStar                            & linearly equiv. to \secref{sec:v_dep_k} if free vibration                   \\ \midrule
-        \eqsref{eq:u_final}                       & $\mathbb{C}$ & $\mathbb{C}$ &                  $\br_{\bu}$                  & $-m_j/s_j\br_{\bu}$ & \faStar\faStar[regular]\faStar[regular]\faStar[regular] & alt. form, linearly equiv. to \eqsref{eq:v_final}                           \\
-        \eqsref{eq:a_final}                       & $\mathbb{C}$ & $\mathbb{C}$ &                  $\br_{\ba}$                  & $-m_j/s_j\br_{\ba}$ & \faStar\faStar[regular]\faStar[regular]\faStar[regular] & alt. form, linearly equiv. to \eqsref{eq:v_final}                           \\ \midrule
-        \multicolumn{7}{p{15cm}}{The reported implementation cost is intended only to indicate the relative ranking among the formulations in the table, and does not represent a quantitative or absolute measure of computational expense. More stars indicate higher implementation cost. The parameter $m_j$ is understood in the units implied by the selected driving field $\by_j$, so that $m_j\by_j$ always has dimensions of force per unit time. Dissipativity statements refer to real parameters with $s_j>0$ and the appropriate sign of $m_j$; for complex conjugate pairs, the loss stiffness must be verified over the frequency range of interest. Equivalence statements refer to the linear constant-matrix setting in the absence of additional damping.} \\ \bottomrule
+        \eqsref{eq:u_final}                       & $\mathbb{C}$ & $\mathbb{C}$ &                  $\mb{K}\bu$                  & $-m_j/s_j\mb{K}\bu$ & \faStar\faStar[regular]\faStar[regular]\faStar[regular] & statically corrected; equivalent to \eqsref{eq:v_final}                     \\
+        \eqsref{eq:v_final}, \secref{sec:v_dep_k} & $\mathbb{C}$ & $\mathbb{C}$ &                  $\mb{K}\bv$                  &      $\mb{0}$       & \faStar\faStar\faStarHalf*\faStar[regular]              & complex extension of \citet{Huang2019}; highest cost                        \\
+        \eqsref{eq:a_final}                       & $\mathbb{C}$ & $\mathbb{C}$ &                  $\mb{M}\ba$                  & $-m_j/s_j\mb{M}\ba$ & \faStar\faStar[regular]\faStar[regular]\faStar[regular] & statically corrected; requires load filters under forced vibration          \\
+        \secref{sec:v_dep_m}                      & $\mathbb{C}$ & $\mathbb{C}$ &                $\mb{M}\dot{\ba}$              &      $\mb{0}$       & --                                                       & reciprocal of \secref{sec:v_dep_k}; not implemented                         \\ \midrule
+        \multicolumn{7}{p{15cm}}{The reported implementation cost indicates only the relative ranking among the implemented formulations and does not represent an absolute measure of computational expense. More stars indicate higher implementation cost. For all listed driving fields, $m_j$ and $s_j$ have dimensions of inverse time. Dissipativity statements refer to real parameters with $s_j>0$ and the appropriate sign of $m_j$; for complex conjugate pairs, the loss stiffness must be verified over the frequency range of interest. Equivalence statements refer to the linear constant-matrix setting in the absence of additional damping.} \\ \bottomrule
     \end{tabular}
 \end{table}
 The proposed damping formulations can be applied at both the global and the element level.
-Consequently, the energy-dissipating forces $\bbf$ and $\bh$ can be flexibly formulated using either node-based or element-based representations.
+Consequently, the energy-dissipating forces $\bbf$ and $\bh$ can be formulated using either node-based or element-based representations.
 
 The proposed formulations have the following advantages.
 \begin{enumerate}
     \item They retain the size of the original problem/system.
-    \item The parameters $s_j$ and $m_j$ accept complex conjugate values, providing extra flexibility for customising the desired damping response (an extension introduced in \citealp{Chang2024}).
+    \item The parameters $s_j$ and $m_j$ accept complex conjugate values, providing additional flexibility for customising the desired damping response \citep{Chang2024}.
     \item State determination for the additional damping history $\bbf_j$ is local and involves only matrix--vector multiplications.
-    \item The consistent tangent stiffness that enables quadratic convergence can be assembled directly, for example, using different scalar weights in weighted summation if $\by_j\in\left\{\br_{\bu},\br_{\bv},\br_{\ba}\right\}$ or assembling additional diagonal matrices if $\by_j\in\left\{\bu,\bv,\ba\right\}$.
+    \item The consistent tangent stiffness that enables quadratic convergence can be assembled directly from weighted sums of the existing stiffness or mass matrices, without assembling new global matrices beyond scaled contributions of $\mb{K}$ or $\mb{M}$.
           In problems where the mass matrix $\mb{M}$ is constant and/or lumped, the extra computational effort is minimised.
     \item The reciprocal formulations are equivalent mathematically.
-          In the absence of other energy-dissipating actions (such as conventional viscous damping), one form can be converted into another.
+          In the absence of other energy-dissipating actions such as conventional viscous damping, one form can be converted into another.
           Instead of scaling $\mb{K}$, it is possible to scale $\mb{M}$ in the equivalent form.
           In global time integration methods that express the equation of motion in terms of $\bu$, $\mb{M}$ is already scaled by a scalar factor; therefore, the proposed contribution can be included with merely one additional scalar multiplication.
 \end{enumerate}
 
-The preceding frequency-domain analyses assume linear elastic behaviour and no additional damping actions.
-Consequently, the derived loss stiffnesses, loss ratios, and parameter transformations hold strictly in the linear elastic setting and in the absence of additional velocity-dependent energy dissipation mechanisms, such as conventional viscous damping.
-In nonlinear response, the same matrices can be used as instantaneous or tangent quantities in the incremental algorithm, but the frequency-domain equivalence and dissipation guarantees are not preserved in general; the different practical variants must then be evaluated according to the driving field selected.
-Nonetheless, a non-trivial $\mb{C}$ is maintained in \eqsref{eq:effective_k} to preserve structural generality.
+The preceding frequency-domain analyses assume linear elastic behaviour with constant $\mb{M}$ and $\mb{K}$ and no additional viscous damping.
+Consequently, the derived loss stiffnesses, loss ratios and parameter transformations hold strictly in the linear setting with $\mb{C}=\mb{0}$.
+When $\mb{C}\neq\mb{0}$, the nonviscous contribution remains well defined, but the combined response and the simple parameter equivalences require the presence of $\mb{C}$ to be accounted for explicitly.
