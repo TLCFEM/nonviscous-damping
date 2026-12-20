@@ -87,6 +87,53 @@ Both formulations reproduce the reference solution with second-order convergence
         \bottomrule
     \end{tabular}
 \end{table}
+\subsection{Nonlinear Elastic Material}\label{sec:nonlinear}
+To cover the nonlinear case, the SDOF oscillator is reconsidered with a nonlinear elastic spring whose internal restoring force is
+\begin{gather}
+    R(u)=100u+100u^3.
+\end{gather}
+The unit mass $M=1$ is adopted, the initial conditions are $u(0)=1$ and $\dot{u}(0)=0$, and the UDD parameters $m=-2$, $s=10$ and the equivalent UDA parameters $m=25/18$, $s=25/3$ are adopted as before.
+Under free vibration, the two formulations read
+\begin{gather}
+    \left\{\begin{array}{l}
+        M\ddot{u}+\left(1-\dfrac{m}{s}\right)R(u)+f=0, \\
+        \dot{f}=-sf+mR(u),
+    \end{array}\right.
+    \qquad
+    \left\{\begin{array}{l}
+        \left(1-\dfrac{m}{s}\right)M\ddot{u}+R(u)+f=0, \\
+        \dot{f}=-sf+mM\ddot{u},
+    \end{array}\right.
+\end{gather}
+respectively, where the internal load filter of the UDA form is identically zero for zero external load. Equating the initial equilibrium at $t=0$ with $f(0)=0$ gives $\ddot{u}(0)=-240$ for both formulations.
+
+For each formulation, an independent reference solution is computed by integrating the corresponding three-state augmented system with the classical fourth-order Runge--Kutta method using $\Delta t_{\mathrm{ref}}=5\times10^{-6}$~s over $0\leqslant{}t\leqslant5$~s.
+The two RK4 reference solutions differ by less than $2\times10^{-15}$ in displacement, and the UDD and UDA responses agree to within $2\times10^{-11}$ at the tested time steps.
+This confirms that the equivalence of the mapped parameters persists for the nonlinear elastic oscillator in free vibration.
+\figref{fig:nonlinear} shows the displacement response and time-step error convergence for both formulations, and \tabref{tab:nonlinear_verification} reports the maximum absolute displacement errors.
+Both formulations reproduce their independent reference solutions with second-order convergence, and their error histories are indistinguishable at the plotted resolution.
+\begin{figure}[htb]
+    \centering\footnotesize
+    \includegraphics{PIC/NONLINEAR.pdf}
+    \caption{Nonlinear elastic SDOF response and time-step error convergence against the independent RK4 reference solutions for the UDD and UDA formulations. The response panel uses $\Delta t=0.01$~s.}\label{fig:nonlinear}
+\end{figure}
+\begin{table}[htb]
+    \caption{Nonlinear elastic SDOF verification against the independent RK4 reference solution over $0\le t\le5$~s. $E_\infty$ is the maximum absolute displacement error over all time samples; the observed rate is $\log_2(E_{\infty,k}/E_{\infty,k+1})$.}
+    \label{tab:nonlinear_verification}
+    \centering\footnotesize
+    \begin{tabular}{ccccc}
+        \toprule
+        $\Delta t$ (s) & $E_\infty$ (UDD) & $E_\infty$ (UDA) & rate (UDD) & rate (UDA) \\
+        \midrule
+        0.020000 & 2.846e-02 & 2.846e-02 & -- & -- \\
+        0.010000 & 7.086e-03 & 7.086e-03 & 2.01 & 2.01 \\
+        0.005000 & 1.769e-03 & 1.769e-03 & 2.00 & 2.00 \\
+        0.002500 & 4.419e-04 & 4.419e-04 & 2.00 & 2.00 \\
+        0.001250 & 1.105e-04 & 1.105e-04 & 2.00 & 2.00 \\
+        0.000625 & 2.762e-05 & 2.762e-05 & 2.00 & 2.00 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
 \subsection{Equivalence and Damping Characteristics}\label{sec:ex_equivalence}
 The damping characteristics of the reciprocal velocity- and rate-driven formulations are examined through a numerical example using parameter sets that satisfy \eqsref{eq:rate_eqv}.
 Throughout this section, the \emph{specific damping factor} is defined as the loss stiffness normalized by the static stiffness,

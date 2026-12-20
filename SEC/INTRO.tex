@@ -28,7 +28,7 @@ Identifying these relationships helps to separate the essential dissipative beha
 This paper develops a unified framework for constructing and analysing several alternative linear nonviscous damping formulations.
 Additive energy-dissipating forces governed by first-order differential equations are introduced, with different choices of the force-like driving field, including stiffness-weighted displacement and velocity fields and mass-weighted acceleration and rate fields.
 The resulting formulations are examined in the frequency domain to determine their storage and loss stiffnesses, stability and dissipation requirements, asymptotic behaviour and relationships with one another.
-Attention is restricted to linear systems with constant mass and stiffness matrices because the parameter transformations and equivalences established below rely on this assumption.
+Attention is restricted to linear systems with constant mass and stiffness matrices because the parameter transformations and equivalences established below rely on this assumption; the time-domain implementation is additionally verified for a nonlinear elastic oscillator under free vibration.
 
 The present work builds directly on the internal-variable formulation of \citet{Chang2024}.
 In particular, the extension to complex conjugate parameter pairs and the idea of weighting the driving field by the stiffness or mass matrix were introduced in that work, and the trapezoidal update of the internal variables and the residual/tangent structure in \secref{sec:impl} follow the general algorithm presented there.
@@ -38,7 +38,7 @@ Relative to \citet{Chang2024}, the contributions of this paper are:
 \item a systematic classification of the linear stiffness- and mass-weighted driving fields, including displacement-, velocity-, acceleration- and rate-driven forms;
 \item the derivation of algebraic correction terms $\bh_j$ that restore the correct static stiffness for the displacement- and acceleration-driven forms that otherwise fail the quasi-static limit;
 \item the mapping between reciprocal formulations and the corresponding filtering of the external load under forced vibration, which extends the free-vibration equivalence; and
-\item additional verification, including an independent multi-degree-of-freedom reference solution and a more complete description of the large-scale performance study.
+\item additional verification, including independent reference solutions for multi-degree-of-freedom and nonlinear elastic systems and a more complete description of the large-scale performance study.
 \end{enumerate}
 
 These observations lead to practical linear formulations that retain the size of the original dynamic system and can be incorporated into standard direct integration procedures through a modified residual and consistent tangent effective stiffness.
