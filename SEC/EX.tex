@@ -87,6 +87,19 @@ Both formulations reproduce the reference solution with second-order convergence
         \bottomrule
     \end{tabular}
 \end{table}
+The role of the initial condition is illustrated by the velocity-driven form \eqsref{eq:v_final} with the mapped parameters $m^v=-m^u/s^u=1/5$ and $s^v=s^u=10$.
+For the initial displacement $\bu(0)=[1,\,0]^\mT$, the consistent initialization \eqsref{eq:udv_ic} gives $\bbf^v(0)=m^v\mb{K}\bu(0)=[40,\,-20]^\mT$, whereas the trivial initialization is $\bbf^v(0)=\mb{0}$.
+The corresponding initial accelerations are $[-240,\,120]^\mT$ and $[-200,\,100]^\mT$, respectively.
+\figref{fig:udv_ic} compares the two responses with the UDD reference.
+The consistent initialization reproduces the UDD solution and preserves second-order convergence, with the same errors as in \tabref{tab:mdof_verification}.
+In contrast, the inconsistent initialization converges to a different initial-value problem; its maximum error against the reference approaches a plateau of approximately $1.45\times10^{-1}$ and no longer decreases with $\Delta t$.
+This confirms that the equivalence between the velocity- and displacement-driven forms requires both the parameter mapping \eqsref{eq:u_v_map} and the consistent initialization \eqsref{eq:udv_ic}.
+The same consideration applies to the formulation of \citet{Huang2019} when it is implemented in the velocity-driven form, as discussed in \secref{sec:v_dep_k}.
+\begin{figure}[!ht]
+    \centering\footnotesize
+    \includegraphics{PIC/UDV.MDOF.IC.pdf}
+    \caption{Effect of initial-condition consistency in the velocity-driven form for the two-degree-of-freedom system. Top: displacement $u_1$ over $0\le t\le0.5$~s at $\Delta t=0.01$~s for the UDD reference, the UDV form with the consistent initialization $\bbf^v(0)=m^v\mb{K}\bu(0)$, and the UDV form with the inconsistent initialization $\bbf^v(0)=\mb{0}$. Bottom: maximum absolute displacement error against the UDD reference versus time step.}\label{fig:udv_ic}
+\end{figure}
 \subsection{Nonlinear Elastic Material}\label{sec:nonlinear}
 To cover the nonlinear case, the SDOF oscillator is reconsidered with a nonlinear elastic spring whose internal restoring force is
 \begin{gather}

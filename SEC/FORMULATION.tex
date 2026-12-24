@@ -204,6 +204,28 @@ Equation \eqsref{eq:vel_formulation_alter} is equivalent to the model proposed b
 In essence, \eqsref{eq:vel_formulation} applies an energy-dissipating force $\bbf_j$ that is the filtered version of the stiffness-proportional viscous-damping force $\mb{K}\bv$.
 The additional formulation in \eqsref{eq:vel_formulation_alter} is mathematically identical to \eqsref{eq:vel_formulation} in the linear setting.
 
+The equivalence established above holds only for consistent initial conditions.
+Let $\bbf^u_j$ and $\bbf^v_j$ denote the internal variables of \eqsref{eq:u_right} and \eqsref{eq:vel_formulation}, respectively.
+Under the parameter mapping \eqsref{eq:u_v_map}, these variables are related by
+\begin{gather}\label{eq:udv_ic_map}
+    \bbf^v_j=\bbf^u_j+m^v_j\mb{K}\bu=-\dfrac{\dot{\bbf}^u_j}{s^u_j}.
+\end{gather}
+The corrected displacement-driven form assumes $\bbf^u_j\left(0\right)=\mb{0}$; however, its initial rate
+\begin{gather}
+    \dot{\bbf}^u_j\left(0\right)=m^u_j\mb{K}\bu\left(0\right)
+\end{gather}
+is generally nonzero.
+Consequently, the velocity-driven variable does not, in general, start from zero, and the consistent initial condition is
+\begin{gather}\label{eq:udv_ic}
+    \bbf^v_j\left(0\right)=m^v_j\mb{K}\bu\left(0\right)
+    =-\dfrac{m^u_j}{s^u_j}\mb{K}\bu\left(0\right).
+\end{gather}
+If the trivial condition $\bbf^v_j\left(0\right)=\mb{0}$ is imposed instead, the initial acceleration implied by \eqsref{eq:vel_formulation} is $-\mb{M}^{-1}\mb{K}\bu\left(0\right)$, whereas \eqsref{eq:u_right} gives $-\mb{M}^{-1}\left(1-\sum m^u_j/s^u_j\right)\mb{K}\bu\left(0\right)$ for free vibration.
+The two forms therefore start from different initial-value problems, and a convergent time integrator will approach different solutions.
+In particular, the error of the velocity-driven solution against the displacement-driven reference does not vanish as $\Delta t\rightarrow0$, even though the scheme itself remains convergent for its own inconsistent initial-value problem.
+The same consistency requirement applies to the formulation of \citet{Huang2019} when it is expressed in the velocity-driven form \eqsref{eq:vel_formulation}: the zero initial value of the underlying internal variable does not imply a zero initial rate, and the static-correction content must be reflected in the initialization.
+This is demonstrated in \secref{sec:mdof}.
+
 \subsection{Reciprocal Rate-Driven Mass-Weighted Form}\label{sec:v_dep_m}
 Alternatively, for $\by_j=\mb{M}\dot{\ba}$, the system is
 \begin{gather}\label{eq:rate_formulation}
